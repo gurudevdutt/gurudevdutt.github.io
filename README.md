@@ -20,6 +20,7 @@ explorations/<slug>/       Approved interactive explorations (when they exist)
 assets/css|js|images       Shared design; golden-angle emblem (source + dark + favicon); social preview
 docs/article-shell.html    Reusable article layout (not a published article)
 docs/publication.md        How to import an approved piece
+scripts/import_article.py  Dry-run import from an author-supplied path
 AGENTS.md                  Instructions for coding agents
 ```
 

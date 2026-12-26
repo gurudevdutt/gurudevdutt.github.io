@@ -37,10 +37,25 @@
     var a = document.createElement("a");
     a.className = featured ? "article-card featured-card" : "article-card";
     a.href = article.url;
-    a.innerHTML = '<span class="kicker"></span><h3></h3><p></p>';
+    a.innerHTML =
+      (article.preview ? '<img class="card-preview" alt="">' : "") +
+      '<div class="card-copy"><span class="kicker"></span><h3></h3><p class="card-sub"></p><p class="card-sum"></p><p class="card-topics"></p></div>';
+    if (article.preview) {
+      var img = a.querySelector(".card-preview");
+      img.src = article.preview;
+      img.alt = article.title || "";
+    }
     a.querySelector(".kicker").textContent = kicker(article);
     a.querySelector("h3").textContent = article.title;
-    a.querySelector("p").textContent = article.subtitle || article.summary || "";
+    var sub = a.querySelector(".card-sub");
+    var sum = a.querySelector(".card-sum");
+    var topics = a.querySelector(".card-topics");
+    if (article.subtitle) sub.textContent = article.subtitle;
+    else sub.remove();
+    if (article.summary) sum.textContent = article.summary;
+    else sum.remove();
+    if (article.topics) topics.textContent = article.topics;
+    else topics.remove();
     return a;
   }
 

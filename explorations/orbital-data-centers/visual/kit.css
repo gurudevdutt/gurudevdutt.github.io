@@ -1,0 +1,136 @@
+/* Physics Explorations visual language. Imported kit colors; no CDNs. */
+:root{
+  --ink:#23364a; --muted:#526478; --blue:#3979b5; --sun:#c28a19; --heat:#c45d38;
+  --line:#dbe4ed; --paper:#fff; --page:#f4f7fa; --explore:#2f6b4e; --deeper:#6b4c8a;
+}
+/* Palatino-family italic α is drawn like Latin a, which is albedo in this article. */
+@font-face{
+  font-family:"pe-greek";
+  font-style:normal;
+  src:local("Georgia"),local("Times New Roman"),local("Times");
+  unicode-range:U+0370-03FF;
+}
+@font-face{
+  font-family:"pe-greek";
+  font-style:italic;
+  src:local("Georgia Italic"),local("Georgia-Italic"),local("Georgia"),local("Times New Roman"),local("Times");
+  unicode-range:U+0370-03FF;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font:19px/1.6 "pe-greek","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+.ui, .mode-bar, button, label, input, .stage, .layer, nav, .eyebrow, figcaption, .readout, .prompt{
+  font-family:system-ui,-apple-system,sans-serif;
+}
+main{max-width:740px; margin:auto; background:var(--paper); padding:clamp(16px,4vw,56px) clamp(16px,4vw,56px) 80px}
+header{padding-bottom:4px}
+.eyebrow{font-size:.7rem; letter-spacing:.14em; font-weight:700; color:var(--blue); text-transform:uppercase}
+header h1{font-size:clamp(1.65rem,5.2vw,2.55rem); line-height:1.12; margin:.2em 0 .12em; font-weight:650}
+.subtitle{font-size:1.05rem; line-height:1.3; margin:0 0 .35em; font-weight:600}
+header .byline{color:var(--muted); font-size:.82rem; margin:0}
+.banner{background:#f7f1e6; border-left:3px solid var(--sun); padding:.4em .75em; font-size:.8rem; color:var(--muted); margin:.5em 0 .7em}
+.hero{margin:.6em 0 1em}
+.short-answer{margin:.2em 0 1.2em; padding-bottom:.15em}
+.short-answer h1.sec{margin:0.45em 0 .55em; font-size:1.35rem}
+.short-answer p{margin:.65em 0}
+.lead-figure{margin:1em 0 .4em; background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:10px 10px 6px}
+.lead-figure figcaption{padding:0 6px 8px}
+.insight{background:#f7f1e6; border-left:3px solid var(--sun); padding:.45em .85em; margin:1em 0}
+.stop{font-size:.92rem; color:var(--muted); border-top:1px solid var(--line); padding-top:1em; margin-top:1.6em}
+.back-matter{margin:1.1em 0; border:1px solid var(--line); border-radius:12px; padding:.15em 1em 1em; background:#fafcfd; font-family:system-ui,sans-serif}
+.back-matter > summary{cursor:pointer; font-weight:650; padding:.65em 0}
+.photo figcaption{font-size:.8rem}
+.photo img{border-radius:8px}
+h1.sec{font-size:1.55rem; line-height:1.25; margin:2.4em 0 .7em}
+p{margin:.9em 0}
+a{color:var(--blue)}
+.eq{display:block; position:relative; text-align:center; font:1.12em/1.5 "Times New Roman",Times,serif; padding:.45em 2.8em .45em 0; overflow-x:auto}
+.eq .eqno{position:absolute; right:0; top:50%; transform:translateY(-50%); font:650 .9rem/1 system-ui,-apple-system,sans-serif; color:var(--muted)}
+.eq.principle{padding-right:0}
+.principle{
+  font:650 1.45rem/1.25 "Times New Roman",Times,serif;
+  text-align:center; margin:.35em 0 .15em; letter-spacing:.02em;
+}
+.principle .in{color:var(--sun)}
+.principle .out{color:var(--heat)}
+.btns{display:flex; flex-wrap:wrap; gap:8px; margin:.35em 0 .6em}
+.btns button[aria-pressed="true"]{background:var(--explore); color:#fff; border-color:var(--explore)}
+figure{margin:1.6em 0}
+figcaption{font-size:.84rem; color:var(--muted); line-height:1.45; margin-top:.55em}
+img, svg{max-width:100%; height:auto; display:block}
+.live{display:none}
+html[data-js] .live{display:block}
+html[data-js] .fallback{display:none}
+.stage{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 12px; margin:1.5em 0}
+.stage svg{width:100%}
+.stage h2{font-size:1.05rem; margin:.1em 0 .45em; font-weight:650}
+.controls{margin-top:8px}
+.controls label{display:flex; justify-content:space-between; font-size:.88rem; font-weight:600; gap:12px}
+.controls input[type=range]{width:100%; accent-color:var(--blue); margin:.35em 0 .7em}
+.readout{font-variant-numeric:tabular-nums; color:var(--blue); font-weight:650; font-size:.95rem; white-space:pre-line; margin:.4em 0}
+.prompt{background:#f3f8f4; border-left:3px solid var(--explore); padding:.35em .8em; margin:.4em 0 .8em; font-size:.95rem}
+button.quiet{padding:8px 12px; border:1px solid #bbc9d5; background:#fff; border-radius:6px; color:inherit; cursor:pointer; font:650 .88rem/1 system-ui,sans-serif}
+.mode-bar{position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line)}
+.mode-bar-inner{max-width:740px; margin:auto; padding:8px clamp(16px,4vw,56px); display:flex; justify-content:space-between; align-items:center; gap:10px}
+.mode-switch{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.mode-switch button{appearance:none; border:0; background:#fff; color:var(--ink); font:650 .85rem/1.2 system-ui,sans-serif; padding:8px 14px; cursor:pointer}
+.mode-switch button[aria-checked="true"]{background:var(--blue); color:#fff}
+.mode-switch button[data-mode="explore"][aria-checked="true"]{background:var(--explore)}
+.mode-switch button[data-mode="deeper"][aria-checked="true"]{background:var(--deeper)}
+.layer{margin:1em 0}
+.layer details{border:1px solid var(--line); border-radius:12px; padding:.2em 1em 1em; background:#fafcfd}
+.layer-explore details{border-left:4px solid var(--explore)}
+.layer-deeper details{border-left:4px solid var(--deeper); background:#faf8fc}
+.layer summary{cursor:pointer; font-weight:650; padding:.65em 0}
+.lede{font-size:1.08em}
+.how{font-size:.86rem; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.55em; margin:0 0 .8em}
+footer{margin-top:3em; border-top:1px solid var(--line); padding-top:1em; color:var(--muted); font-size:.85rem}
+html[data-js][data-mode="read"] .layer{display:none}
+html[data-js][data-mode="read"] .stage .controls,
+html[data-js][data-mode="deeper"] .stage .controls{display:none}
+html[data-js][data-mode="explore"] .layer-deeper{display:none}
+html[data-js][data-mode="deeper"] .layer-explore{display:none}
+html[data-js][data-mode="explore"] .layer-explore details,
+html[data-js][data-mode="deeper"] .layer-deeper details{border:0; background:transparent; padding:0}
+html[data-js][data-mode="explore"] .layer-explore summary,
+html[data-js][data-mode="deeper"] .layer-deeper summary{
+  display:block; cursor:default; list-style:none; pointer-events:none; padding:.15em 0 .4em
+}
+html[data-js][data-mode="explore"] .layer-explore summary::-webkit-details-marker,
+html[data-js][data-mode="deeper"] .layer-deeper summary::-webkit-details-marker,
+html[data-js][data-mode="explore"] .layer-explore summary::marker,
+html[data-js][data-mode="deeper"] .layer-deeper summary::marker{display:none}
+@media(max-width:640px){
+  html{scroll-padding-top:56px}
+  .series{display:none}
+  header .eyebrow{display:none}
+  .mode-bar-inner{padding:5px 10px; justify-content:center}
+  .mode-switch button{padding:7px 11px; font-size:.8rem}
+  body{font-size:17px}
+  main{padding:12px 14px 52px}
+  .banner{margin:.35em 0 .5em; padding:.35em .6em; font-size:.75rem}
+  header h1{font-size:1.55rem}
+  .subtitle{font-size:.98rem}
+  .toc{font-size:.68rem; gap:2px 8px; padding:4px 0 6px}
+}
+table{border-collapse:collapse;width:100%;font:0.86rem/1.4 system-ui,sans-serif;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:.84rem;color:var(--muted);line-height:1.45}
+.toc{display:flex;flex-wrap:wrap;gap:3px 10px;padding:6px 0 8px;margin:0 0 4px;border-bottom:1px solid var(--line);font:0.72rem/1.25 system-ui,sans-serif}
+.toc a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+dl.glossary{margin:0}
+dl.glossary dt{font-weight:650;margin:1.15em 0 .2em;font-family:system-ui,sans-serif}
+dl.glossary dd{margin:0}
+dl.glossary .g-ref{display:block;font-size:.85rem;color:var(--muted);margin-top:.25em}
+.thebibliography{overflow-wrap:anywhere;font-size:.92rem;color:var(--muted)}
+h2.sec{font-size:1.25rem;line-height:1.3;margin:2em 0 .6em}
+@media print{
+  .mode-bar, .layer, .stage .controls, .toc{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+}

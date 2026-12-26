@@ -1,100 +1,145 @@
 # Publishing an approved article
 
-This public repository is the **Matter & Wonder** publication destination: Gurudev Dutt’s personal scientific website. Individual pieces are written and reviewed in separate **private** repositories. Copy something here only after the author has explicitly approved that specific piece for public release. Do not import the laboratory website, unpublished research, internal notes, experimental data, or collaborator materials.
+This public repository is the **Matter & Wonder** publication destination. Individual pieces are written and reviewed in separate **private** repositories.
 
-The first planned featured exploration is “Can We Cool a Data Center in Space?” Do not import it, name it on public pages, or rewrite its science until the author delivers an approved package and asks for publication. When that happens, copy allowlisted files into `explorations/<slug>/`, set `"kind": "exploration"` and `"featured": true` in the catalog, and leave interactive models untouched.
+This document is the procedure. **It does not authorize a release.** Do not import, rewrite, commit, push, or deploy anything unless the author has named the article, given an **exact path** to the approved package, and asked for publication.
 
-This document is the procedure. It does not authorize a release. Do not import, commit, push, or deploy anything unless the author has named the article and asked for publication.
+Do not search the author’s home directory, cloud storage, or other repositories to find a package. If the path is missing, ask.
 
-Do not import the orbital data-center article, the phase-transitions project, or the quantum-foundations project until they are explicitly approved.
+Do not independently rewrite an article, recreate its simulations, or change its scientific conclusions. Shared site CSS and JavaScript are chrome only. Article simulations stay inside the article directory.
+
+## First exploration (when approved)
+
+Preferred public URL:
+
+```
+/explorations/orbital-data-centers/
+```
+
+Title: *Can We Cool a Data Center in Space?*  
+Subtitle: *How far can elementary physics take us?*
+
+Until the author delivers an approved package and asks to import it:
+
+- Do not copy files.
+- Do not name the article on public pages (`index.html`, About, catalog).
+- Do not create empty cards or “coming soon” placeholders.
+
+When it is imported, set `"kind": "exploration"` and `"featured": true` in `explorations/catalog.json` (prefer merging a package `catalog-entry.json` if present), use `preview.svg` from the article’s scientific graphics, and leave interactive models untouched.
+
+Expected package layout (do not copy agent notes into `explorations/<slug>/`):
+
+```
+index.html
+preview.svg
+visual/          CSS, JS, scientific SVGs, authorized photographs
+catalog-entry.json
+README.md, MANIFEST.md, publish-manifest.yaml   agent-only
+```
+
+If the package or private-root `publish-manifest.yaml` has `approved: false`, do not `--apply`.
 
 ## Roles
 
 | Location | Role |
 | --- | --- |
 | Private development repository | Manuscript, simulations, tests, internal review |
-| This repository (`gurudevdutt.github.io`) | Homepage, shared CSS/JS, published article copies, public catalog |
+| This repository | Homepage, shared design, published copies, catalog |
 
-The private repository should keep a `publish-manifest.yaml` (or equivalent) that lists **exactly** which files may be copied. This site does not pull from disk outside its own tree. The private publication script pushes **into** this tree; agents working here do not search for the private repo.
-
-Preferred public path for new articles:
-
-```
-explorations/<slug>/
-```
-
-Older private manifests may still mention `physics/<slug>/`. Align the destination path in the **private** repository before the first approved import. Do not invent a second public URL for the same article.
+The private repository should keep a `publish-manifest.yaml` (or equivalent) listing **exactly** which files may be copied. Agents working here do not search for that repository.
 
 ## Allowlist
 
-Copy only files named in the private manifest. Typical allowed artifacts:
+Copy only files named in the manifest (or in an author-supplied allowlist). Typical allowed artifacts:
 
-- `index.html` (the public article)
-- Article-local CSS, JS, and SVG used by that page
-- Reviewed figures and preview illustrations
-- An optional PDF companion
-- An optional short video file **or** a URL to a video hosted elsewhere
-- A small `assets/` subdirectory belonging to that article
+- `index.html`
+- Article-local CSS, JS, and SVG
+- Reviewed figures, photographs, and a homepage preview derived from those graphics
+- Optional PDF companion
+- Optional video file **or** a URL to a video hosted elsewhere
+- A small `assets/` tree belonging to that article
 
 Never copy:
 
 - Conversation transcripts, agent logs, or chat exports
 - Internal review notes (`docs/scientific-review.md`, checklists, provenance)
 - Tests, fixtures, unpublished calculations
-- `.env`, credentials, local paths, home-directory files
+- `.env`, credentials, `file://` links, home-directory paths
 - README material that describes unfinished work
 - “Coming soon” pages or cards for other projects
 
 If the manifest and the author’s request disagree, stop and ask.
 
-## Import steps (after explicit approval)
+## Import (after explicit approval and an exact path)
 
-1. Confirm the article title, slug, and the exact private repository path with the author. Do not search the home directory, cloud storage, or other projects to find it.
-2. Dry-run the private `scripts/publish.py` (or copy by hand from the allowlist). Inspect the planned file list.
-3. Copy into `explorations/<slug>/`. Create that directory if needed. Do not overwrite unrelated published articles.
-4. Rewrite any private-repo-only paths so they resolve under the public article directory.
-5. Add or update one object in `explorations/catalog.json`. Set `"published": true` only for this approved article. Do not list unpublished titles, even in comments.
-6. Leave the homepage article section hidden until the catalog contains at least one published entry (`assets/js/site.js` already does this).
-7. Commit only when the author asks. Push only when the author asks. Never deploy GitHub Pages as a side effect of local work.
+Use `scripts/import_article.py`. It dry-runs by default and refuses to run without `--source`. It reads, in order, `--allowlist`, then `publish-allowlist.txt`, `publish-manifest.txt`, `publish-allowlist.json`, or `publish-manifest.yaml` (`files:` list) inside the package.
+
+```
+python3 scripts/import_article.py \
+  --source /exact/path/to/approved/package \
+  --slug orbital-data-centers
+```
+
+Inspect the planned file list. Then, only if the author has authorized publication:
+
+```
+python3 scripts/import_article.py \
+  --source /exact/path/to/approved/package \
+  --slug orbital-data-centers \
+  --apply --i-authorize-publication
+```
+
+Hand copy is acceptable if it follows the same allowlist.
+
+Then:
+
+1. Preserve the article’s internal asset layout. Fix only relative paths that would break under `explorations/<slug>/`.
+2. Wrap or link shared Matter & Wonder chrome (wordmark, theme) **without** restyling the article’s scientific figures or overriding its scripts.
+3. Add one object to `explorations/catalog.json`. Set `"published": true` only for this piece. Featured first exploration: `"featured": true`.
+4. Preview locally: `python3 -m http.server` from the repository root (use a free port). Check homepage → article → Home.
+5. Do not commit or push until the author reviews that preview and asks.
 
 ## Checks before asking the author to commit
 
-- Relative URLs for CSS, JS, images, and data files resolve from `explorations/<slug>/index.html`.
-- Shared chrome uses `../../assets/` (or the correct depth) for site CSS and the wordmark.
-- No `file://` links, no absolute paths under `/Users/`, and no links into private repos.
-- No broken in-page links; sample a few outbound citations.
-- No leftover “TODO”, transcript, or internal-review language in public HTML.
-- JavaScript demonstrations run without contacting private APIs.
-- Desktop (~1200px) and mobile (~390px) layouts: readable type, no horizontal overflow, usable controls.
-- Light and dark appearance remain legible, including figures that use `currentColor` or CSS variables.
-- Math is in MathML or another self-contained form; do not add a CDN-hosted typesetter unless the author asks.
+- Files land only under `explorations/<slug>/` plus the catalog entry.
+- Relative URLs for CSS, JS, images, and data resolve from `explorations/<slug>/index.html`.
+- Shared chrome, if used, points at `../../assets/` (or the correct depth).
+- No `file://` links, no `/Users/` paths, no links into private repos.
+- No broken in-page links; sample outbound citations.
+- No leftover TODO, transcript, scientific-review, or agent-log language in public HTML.
+- JavaScript demonstrations run without private APIs. Reading modes (Read / Explore / Go deeper) still work.
+- Math renders (MathML or the article’s self-contained form). Do not add a CDN typesetter unless asked.
+- Desktop (~1200px) and mobile (~390px): no horizontal overflow; controls usable; keyboard can reach modes and interactive widgets.
+- Light and dark appearance remain legible.
+- Page `<title>`, description, and optional `og:image` (an approved scientific illustration, not a private photo).
+- Browser console is free of load errors for article assets.
 - Existing published articles still load.
-
-The reusable layout lives in `docs/article-shell.html`. Article-specific simulations stay in the article. Do not reimplement another article’s scientific logic in the shared `assets/` files.
 
 ## Catalog fields
 
 ```json
 {
-  "title": "Public title",
-  "slug": "short-slug",
+  "title": "Can We Cool a Data Center in Space?",
+  "slug": "orbital-data-centers",
   "kind": "exploration",
-  "featured": false,
-  "subtitle": "optional one-line claim",
+  "featured": true,
+  "subtitle": "How far can elementary physics take us?",
   "summary": "One or two sentences for the homepage card.",
   "topics": "optional short topic list",
   "audience": "optional audience hint",
   "date": "YYYY-MM-DD",
-  "url": "explorations/short-slug/",
+  "url": "explorations/orbital-data-centers/",
   "pdf": null,
   "video": null,
-  "preview": null,
+  "preview": "explorations/orbital-data-centers/preview.svg",
   "published": true
 }
 ```
 
-`kind` is optional. Use it when a piece is not an exploration (for example `research`, `teaching`, `software`, `commentary`, `video`). The homepage is a single grid of published cards; do not add empty category sections. Omit optional keys, or set them to `null`, when the artifact does not exist. The homepage renders a card only when `published` is true and both `title` and `url` are present.
+The homepage shows a card only when `published` is true and both `title` and `url` are present. A `preview` image is optional; when present it is used on the featured card. Do not list unpublished titles, even in comments.
 
 ## After publication
 
 Preserve older articles. A new import is additive. If a slug must change, keep a redirect or a copy at the old URL until the author says otherwise.
+
+The site may later hold research notes, teaching, software, and video. Do not create empty sections for those in advance.

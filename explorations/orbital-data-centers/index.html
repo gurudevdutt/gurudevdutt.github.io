@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en" data-mode="read" data-article="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
+<link rel="canonical" href="https://gurudevdutt.github.io/explorations/orbital-data-centers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Matter &amp; Wonder">
+<meta property="og:title" content="Can We Cool a Data Center in Space?">
+<meta property="og:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
+<meta property="og:url" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/">
+<meta property="og:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can We Cool a Data Center in Space?">
+<meta name="twitter:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
+<meta name="twitter:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
+<title>Can We Cool a Data Center in Space? — Matter &amp; Wonder</title>
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="visual/kit.css">
+<style>
+/* Site chrome only. Scientific figures and kit.js stay as imported. */
+.skip{
+  position:absolute;left:1rem;top:-4rem;
+  background:#fff;padding:.5rem .8rem;z-index:30;
+}
+.skip:focus{top:1rem}
+.mode-bar .mw-home{
+  display:flex;align-items:center;gap:.55rem;
+  color:inherit;text-decoration:none;font-weight:650;letter-spacing:-.02em;
+}
+.mode-bar .mw-home img{width:34px;height:34px;display:block;flex:none}
+.mode-bar .mw-home .amp{color:#c69c4e;font-weight:500;padding:0 .04em}
+@media (max-width:520px){
+  .mode-bar .mw-home .mw-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+}
+footer.ui .mw-site{margin-top:.65em}
+footer.ui .mw-site a{color:inherit}
+</style>
+</head>
+<body>
+<a class="skip ui" href="#title">Skip to article</a>
+<div class="mode-bar ui" role="region" aria-label="Reading mode">
+  <div class="mode-bar-inner">
+    <a class="mw-home" href="../../">
+      <img src="../../assets/images/emblem.svg" width="34" height="34" alt="">
+      <span class="mw-label">Matter <span class="amp">&amp;</span> Wonder</span>
+    </a>
+    <div class="mode-switch" role="radiogroup" aria-label="Presentation mode">
+      <button type="button" role="radio" data-mode="read" aria-checked="true">Read</button>
+      <button type="button" role="radio" data-mode="explore" aria-checked="false">Explore</button>
+      <button type="button" role="radio" data-mode="deeper" aria-checked="false">Go deeper</button>
+    </div>
+  </div>
+</div>
+<main>
+<header>
+<div class="eyebrow">Explorations</div>
+<h1 id="title">Can We Cool a Data Center in Space?</h1>
+<p class="subtitle">How far can elementary physics take us?</p>
+<p class="byline">Gurudev Dutt · 26 December 2026</p>
+</header>
+
+<section class="short-answer" id="short-answer" aria-labelledby="short-answer-title">
+<h1 class="sec" id="short-answer-title">The short answer</h1>
+<p>Companies and research groups have proposed putting computers in orbit, where sunlight is plentiful and the sky is cold. Vacuum looks like an obstacle: there is no air or river to carry heat away. Heat still leaves as infrared radiation into empty space.</p>
+<p class="insight">Thermal radiation into vacuum does not fundamentally prohibit orbital computing. It does set a limit: about 1&nbsp;km² of radiator panel for every gigawatt of computing heat — reasonably compatible with the roughly 2.5&nbsp;km² of solar panels needed to power that same gigawatt.</p>
+<p>The figure uses that idealized model without rounding: 0.90&nbsp;km² of radiator beside 2.45&nbsp;km² of solar panels, at electronics-like temperatures under continuous sunlight. The ratio does not depend on the load. Flown spacecraft already move heat with liquid loops, at tens of kilowatts. Spreading computers, solar cells, and radiators across many similar modules changes the problem from a compact hot volume into a sheet that can grow without getting hotter.</p>
+<p>That is a thermal argument, not an engineering or economic one. Construction, deployment, maintenance, hardware replacement, radiation damage, communications bandwidth and latency, reliability, and economics lie outside this exploration. The pages below ask how much of this can be understood through elementary physics, by starting with a dark sphere in sunlight and adding complexity only when that sphere is no longer enough.</p>
+<figure class="lead-figure">
+<img src="visual/gw-areas.svg" alt="Equal-scale squares comparing 2.45 square kilometres of solar collection with 0.90 square kilometres of radiator panel for a 1 gigawatt computing load">
+<figcaption>Illustrative 1&nbsp;GW computing load. Squares are at equal physical scale: 2.45&nbsp;km² of solar collection beside 0.90&nbsp;km² of radiator panel. Assumptions: 323&nbsp;K radiator, two faces at emissivity 0.9, 30% photovoltaic efficiency, continuous face-on sunlight, no Earth shine or eclipse. Conceptual comparison of areas, not a spacecraft layout.</figcaption>
+</figure>
+</section>
+
+<nav class="toc ui" aria-label="Article sections">
+<a href="#short-answer">Short answer</a>
+<a href="#warm">How warm?</a>
+<a href="#earth">Earth</a>
+<a href="#own-heat">Internal heat</a>
+<a href="#radiator-area">Radiating area</a>
+<a href="#earth-vs-space">Earth vs orbit</a>
+<a href="#sunlight">Sunlight</a>
+<a href="#shared-structure">Shared structure</a>
+<a href="#iss">Liquid cooling</a>
+<a href="#distributed">Distributed</a>
+<a href="#constraints">Constraints</a>
+<a href="#conclusions">Conclusions</a>
+</nav>
+
+<figure class="hero">
+<img src="visual/hero-progression.svg" alt="Conceptual progression from a sunlit black sphere to a modular orbital computing facility">
+<figcaption>Nine teaching models, one energy balance: from a sunlit sphere to a modular facility. Conceptual artwork, not a spacecraft design and not a photograph.</figcaption>
+</figure>
+<p class="how">Kelvin in the formulas (<i>T</i><sub>K</sub> = <i>T</i>°C + 273.15). A watt is a joule per second. First-principles models, not spacecraft designs.</p>
+<noscript><p class="how">JavaScript is off. Static drawings carry the same argument.</p></noscript>
+
+<h1 class="sec" id="warm">How warm is an object in space?</h1>
+<p class="lede">Suppose we place a dark sphere in empty space, at Earth’s distance from the Sun. What temperature does it reach?</p>
+<p>That question is not idle. Google’s 2025 Suncatcher paper describes a formation of computing satellites; Starcloud advertises conceptual gigawatt clusters. Those are proposals, not flown plants. Before any of them can be judged as engineering, the energy balance has to be faced: computers in vacuum still dump heat as radiation.</p>
+<p>An orbital data center is a complicated engineering system. Physicists can still learn a great deal by simplifying it on purpose. A crude model yields estimates, scaling laws, and physical limits; its failures then tell us what to add. We begin with a black sphere in sunlight, and introduce more realistic features only when that sphere is no longer enough. The map below names the nine models that follow; each is still power in equals power out.</p>
+<figure id="fig-roadmap">
+<img src="visual/model-roadmap.svg" alt="Nine numbered models from a black sphere to open engineering constraints">
+<figcaption>Nine teaching models, one energy balance. A map of the article, not a design sequence or a flight plan.</figcaption>
+</figure>
+<p>Space is not a cold room. A vacuum has no temperature in the everyday sense. The sunlit Moon can exceed the boiling point of water; the night side is colder than any winter on Earth. An object in the solar system absorbs sunlight and emits infrared radiation because it is warm.</p>
+<p>If it absorbs more than it emits, it warms. If it emits more, it cools. As it becomes hotter it radiates more strongly, so it cannot warm without limit. The stopping point is a balance of two powers.</p>
+
+<p class="eq principle" id="pinout"><span class="in">Power in</span> = <span class="out">Power out</span></p>
+
+<div class="stage">
+  <h2 class="ui">The two flows</h2>
+  <img class="fallback" src="visual/power-in-out.svg" alt="Sunlight into a sphere equals thermal radiation leaving it">
+  <svg class="live" viewBox="0 0 680 300" role="img" aria-label="Sunlight absorbed by a sphere and infrared emitted, with power bars">
+    <defs>
+      <marker id="s" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c28a19"/></marker>
+      <marker id="h" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c45d38"/></marker>
+    </defs>
+    <g id="rays"></g>
+    <circle id="ball" cx="340" cy="132" r="58" fill="#678ba9"></circle>
+    <text id="balltext" x="340" y="138" text-anchor="middle" fill="white" font-size="20" font-weight="bold"></text>
+    <text x="90" y="28" text-anchor="middle" fill="#9c6910">Sunlight in</text>
+    <text x="580" y="28" text-anchor="middle" fill="#b04e2c">Thermal radiation out</text>
+    <g id="heat"></g>
+    <line x1="70" y1="270" x2="128" y2="270" stroke="#526478" stroke-width="1.2"></line>
+    <line x1="548" y1="270" x2="606" y2="270" stroke="#526478" stroke-width="1.2"></line>
+    <rect id="barIn" x="88" y="210" width="22" height="60" fill="#c28a19"></rect>
+    <rect id="barOut" x="566" y="210" width="22" height="60" fill="#c45d38"></rect>
+    <text x="99" y="286" text-anchor="middle" font-size="12">0</text>
+    <text x="577" y="286" text-anchor="middle" font-size="12">0</text>
+    <text x="99" y="302" text-anchor="middle" font-size="13">in</text>
+    <text x="577" y="302" text-anchor="middle" font-size="13">out</text>
+  </svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Set 230&nbsp;K. Which bar is taller? Then find where they match.</p>
+    <label for="t">Temperature <output id="tv"></output></label>
+    <input id="t" type="range" min="100" max="400" value="278">
+    <p class="readout" id="balance" aria-live="polite"></p>
+    <button class="quiet" id="eq" type="button">Find equilibrium</button>
+  </div>
+  <figcaption>Ideal black isothermal sphere at 1&nbsp;AU. Bar heights are flux from a true zero (W/m²). Arrow lengths are schematic.</figcaption>
+</div>
+
+<p>That same bookkeeping is why an orbital data center is a physics question. Almost all electrical power that computers consume becomes heat. On Earth, air and rivers move that heat until the planet radiates it. In orbit there is no river — only this balance.</p>
+
+<p>We treat the sphere as a blackbody: it absorbs every bit of radiation that strikes it, and it emits <i>σT</i><sup>4</sup> per unit area, with <i>σ</i> ≃ 5.67×10<sup>−8</sup> W m<sup>−2</sup> K<sup>−4</sup>. The fourth power is the fact to take seriously. A surface at 300&nbsp;K emits sixteen times as much as the same surface at 150&nbsp;K — not twice as much.</p>
+
+<div class="stage">
+  <h2 class="ui">Why sixteen, not two?</h2>
+  <img class="fallback" src="visual/t4-objects.svg" alt="Two surfaces, 150 K and 300 K, the hotter one drawn with sixteen times as many heat arrows">
+  <svg class="live" viewBox="0 0 680 180" role="img" aria-label="Two radiating surfaces compared">
+    <defs>
+      <marker id="t4h" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c45d38"/></marker>
+    </defs>
+    <g id="t4bodies"></g>
+  </svg>
+  <svg class="live" viewBox="0 0 680 310" role="img" aria-label="Stefan–Boltzmann flux versus temperature">
+    <g id="t4axes"></g>
+    <path id="t4curve" fill="none" stroke="#c45d38" stroke-width="3"></path>
+    <circle id="t4dot" r="7" fill="#3979b5"></circle>
+  </svg>
+  <img class="fallback" src="visual/t4.svg" alt="Emitted flux versus temperature">
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Slide the right-hand surface from 150&nbsp;K to 300&nbsp;K. The arrow count should pass through 16.</p>
+    <label for="t4t">Temperature of the right-hand surface <output id="t4v"></output></label>
+    <input id="t4t" type="range" min="150" max="400" value="300">
+    <p class="readout" id="t4out" aria-live="polite"></p>
+  </div>
+  <figcaption>Arrow <em>count</em> is schematic but scaled to radiated power. The curve is the quantitative law <i>σT</i><sup>4</sup>.</figcaption>
+</div>
+
+<p>Sunlight at 1&nbsp;AU carries <i>S</i> = 1361 W m<sup>−2</sup> on a facing square metre. A sphere does not intercept that flux over its whole skin, and not over the illuminated hemisphere 2<i>πR</i><sup>2</sup> either. Parallel rays see a disk — the shadow — of area <i>πR</i><sup>2</sup>.</p>
+
+<figure>
+<img src="visual/projected-area.svg" alt="A sphere and its circular projected disk intercept the same parallel rays">
+<figcaption>The Sun sees a disk of area πR². Counting the hemisphere 2πR² would treat every sunlit patch as if it faced the Sun square-on.</figcaption>
+</figure>
+
+<p>Most of the dayside is tilted. We take <i>θ</i> to be the incidence angle: the angle between the incoming rays and the surface normal <i>n̂</i>. Face-on means <i>θ</i> = 0. A plate then intercepts only cos<i>θ</i> of the facing-on power. At the rim, <i>θ</i> = 90°, and the intercept is zero.</p>
+
+<div class="stage">
+  <h2 class="ui">A tilted plate’s silhouette</h2>
+  <svg class="live" viewBox="0 0 680 280" role="img" aria-label="Parallel light striking a tilting plate, with surface normal and incidence angle">
+    <defs>
+      <marker id="pn" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3979b5"/></marker>
+    </defs>
+    <g id="plateRays"></g>
+    <g id="plateAnnot"></g>
+    <g id="plateGroup">
+      <line id="plate" x1="340" x2="340" y1="40" y2="240" stroke="#3979b5" stroke-width="8" stroke-linecap="round"></line>
+    </g>
+    <line id="projection" x1="70" x2="70" y1="40" y2="240" stroke="#c45d38" stroke-width="5"></line>
+    <text x="70" y="268" font-size="14" text-anchor="middle">Silhouette</text>
+  </svg>
+  <img class="fallback" src="visual/tilted-plate.svg" alt="A plate at 45 degrees with surface normal, incidence angle, and projected silhouette">
+  <div class="controls" data-layer="explore">
+    <p class="prompt">At 60°, is the intercepted power closer to half or to three-quarters of the face-on value?</p>
+    <label for="angle">Incidence angle θ (from the normal) <output id="av"></output></label>
+    <input id="angle" type="range" min="0" max="90" value="45">
+    <p class="readout" id="plateout"></p>
+  </div>
+  <figcaption>Intercepted power on 1&nbsp;m² is <i>S</i> cos<i>θ</i>. The blue arrow is the outward normal; θ = 0 is face-on. The orange bar is the true silhouette; ray spacing is schematic.</figcaption>
+</div>
+
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>The cosine factor as an integral</summary>
+<figure>
+<img src="visual/latitude-rings.svg" alt="Dayside of a sphere divided into rings of equal solar incidence">
+<figcaption>Rings of colatitude α from the subsolar point.</figcaption>
+</figure>
+<p>A ring has area 2<i>πR</i><sup>2</sup> sin<i>α</i> d<i>α</i> and intercepts flux <i>S</i> cos<i>α</i>:</p>
+<p class="eq">∫<sub>0</sub><sup>π/2</sup> <i>S</i> cos<i>α</i> · 2<i>πR</i><sup>2</sup> sin<i>α</i> d<i>α</i> = <i>S πR</i><sup>2</sup>.</p>
+<p>The unweighted solid angle of a hemisphere is 2<i>π</i>. The extra cosine is why the intercept is half of <i>S</i> × 2<i>πR</i><sup>2</sup>.</p>
+</details>
+</aside>
+
+<p>Every patch that has a temperature emits. We now <em>assume</em> a single temperature for the whole sphere, so it emits from 4<i>πR</i><sup>2</sup>. Rotation and thermal inertia reduce the day–night swing; they do not, by themselves, make the globe isothermal. A fluid, an atmosphere, or a coolant loop can share heat over the surface. Without that sharing, the subsolar point sees the full <i>S</i> and runs near 394&nbsp;K. With that sharing, absorbed sunlight equals emitted infrared:</p>
+<p class="eq" id="eq-sphere"><i>S πR</i><sup>2</sup> = 4<i>πR</i><sup>2</sup> <i>σT</i><sup>4</sup>.<span class="eqno">(1)</span></p>
+<p>The radius cancels. A kilometre asteroid and a metre sphere, at the same distance with the same surface, reach the same temperature.</p>
+
+<div class="stage">
+  <h2 class="ui">Why size drops out</h2>
+  <img class="fallback" src="visual/size-independence.svg" alt="Small and large spheres, both absorbing and emitting in proportion to R squared">
+  <svg class="live" viewBox="0 0 680 320" role="img" aria-label="A small sphere and a large sphere in the same sunlight, both at 278 kelvin">
+    <defs>
+      <marker id="ss" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c28a19"/></marker>
+      <marker id="sh" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c45d38"/></marker>
+    </defs>
+    <g id="sizeScene"></g>
+  </svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Double the large sphere. Does equilibrium temperature rise, fall, or stay put?</p>
+    <label for="sizeR">Radius of the right-hand sphere <output id="sizev"></output></label>
+    <input id="sizeR" type="range" min="0.7" max="2.4" step="0.05" value="2.2">
+    <p class="readout" id="sizeout"></p>
+  </div>
+  <figcaption>Absorption and emission each grow as <i>R</i><sup>2</sup>. Both spheres: 278&nbsp;K.</figcaption>
+</div>
+
+<p>Solving (1) for temperature,</p>
+<p class="eq" id="eq-t278"><i>T</i> = (<i>S</i>/4<i>σ</i>)<sup>1/4</sup> ≈ 278&nbsp;K.<span class="eqno">(2)</span></p>
+<p>That is about 5&nbsp;°C. Heat capacity does not change that destination. A heavier object, or a larger <i>c</i><sub>A</sub> (heat capacity per unit surface), only takes longer to arrive.</p>
+
+<div class="stage">
+  <h2 class="ui">Watch it settle</h2>
+  <img class="fallback" src="visual/approach-equilibrium.svg" alt="Temperature versus time from a cold start and a hot start, both approaching 278 kelvin, on a shared twelve-hour axis">
+  <svg class="live" viewBox="0 0 680 300" role="img" aria-label="Sphere relaxing toward radiative equilibrium, with temperature versus time on a fixed twelve-hour axis">
+    <defs>
+      <marker id="simH" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c45d38"/></marker>
+    </defs>
+    <g id="simScene"></g>
+  </svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Start at 180&nbsp;K, then at 380&nbsp;K. Then raise heat capacity. Does the destination move, or only the clock?</p>
+    <label for="tInit">Initial temperature <output id="tInitv"></output></label>
+    <input id="tInit" type="range" min="150" max="400" value="180">
+    <label for="cA">Heat capacity per unit area <output id="cAv"></output></label>
+    <input id="cA" type="range" min="8000" max="120000" step="1000" value="20000">
+    <div class="btns">
+      <button class="quiet" id="simPlay" type="button" aria-pressed="false">Play</button>
+      <button class="quiet" id="simPause" type="button">Pause</button>
+      <button class="quiet" id="simReset" type="button">Reset</button>
+    </div>
+    <p class="readout" id="simout"></p>
+  </div>
+  <figcaption>Same 12-hour axis for every run, so warming and cooling can be compared. Changing a slider resets the run. Playback is sped up; the axis is physical time.</figcaption>
+</div>
+
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>The rate equation</summary>
+<p>Per unit of the sphere’s total surface,</p>
+<p class="eq"><i>c</i><sub>A</sub> d<i>T</i>/d<i>t</i> = <i>S</i>/4 − <i>σT</i><sup>4</sup>.</p>
+<p>Equilibrium is whatever makes the right-hand side vanish, independent of <i>c</i><sub>A</sub>. Near that point write <i>T</i> = <i>T</i><sub>0</sub> + δ<i>T</i>. Then δ<i>T</i> decays as e<sup>−t/τ</sup> with τ = <i>c</i><sub>A</sub> / (4<i>σ T</i><sub>0</sub><sup>3</sup>). At 278&nbsp;K, 4<i>σ T</i><sub>0</sub><sup>3</sup> ≈ 4.9 W m<sup>−2</sup> K<sup>−1</sup>, so <i>c</i><sub>A</sub> = 2×10<sup>4</sup> J m<sup>−2</sup> K<sup>−1</sup> gives τ ≈ 1.1 h. The full <i>T</i><sup>4</sup> law is not linear: a very hot start cools faster at first than this τ suggests.</p>
+</details>
+</aside>
+
+<p>If the same sphere recedes from the Sun, the sunlight on it falls as 1/<i>d</i><sup>2</sup>. Temperature is the fourth root of that flux, so <i>T</i> falls only as 1/√<i>d</i>. Four times farther is sixteen times dimmer, and only half as hot in kelvin.</p>
+
+<div class="stage">
+  <h2 class="ui">Move it away from the Sun</h2>
+  <img class="fallback" src="visual/sun-planet.svg" alt="A planet at 1 AU and at 4 AU">
+  <svg class="live" viewBox="0 0 680 160" role="img" aria-label="Sun and a movable planet on a distance rail">
+    <defs>
+      <marker id="orbS" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c28a19"/></marker>
+    </defs>
+    <circle cx="70" cy="70" r="24" fill="#e2b03a"></circle>
+    <text x="70" y="75" text-anchor="middle" font-size="12">Sun</text>
+    <line x1="102" y1="70" x2="640" y2="70" stroke="#dbe4ed" stroke-width="3"></line>
+    <g id="orbitRays"></g>
+    <circle id="planet" cx="250" cy="70" r="16" fill="#678ba9"></circle>
+    <text id="orbitLab" x="250" y="130" text-anchor="middle" font-size="14"></text>
+  </svg>
+  <img class="fallback" src="visual/t-distance.svg" alt="Equilibrium temperature versus distance from the Sun">
+  <svg class="live" viewBox="0 0 680 310" role="img" aria-label="Equilibrium temperature versus distance">
+    <g id="axes"></g>
+    <path id="curve" fill="none" stroke="#3979b5" stroke-width="3"></path>
+    <circle id="dot" r="7" fill="#c45d38"></circle>
+  </svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Take the sphere from 1&nbsp;AU to 4&nbsp;AU. Does <i>T</i> fall by a factor of four, of two, or of √2?</p>
+    <label for="d">Orbital distance <output id="dv"></output></label>
+    <input id="d" type="range" min="0.5" max="5" step="0.01" value="1">
+    <p class="readout" id="distanceout"></p>
+  </div>
+  <figcaption>The planet moves with the slider. Four times farther is half as hot in kelvin — not a surface thermometer.</figcaption>
+</div>
+
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>Distance and colour</summary>
+<p>Solar flux falls as 1/<i>d</i><sup>2</sup>, so <i>T</i>(<i>d</i>) ≈ 278&nbsp;K / √<i>d</i>. If a fraction <i>a</i> of sunlight is reflected (the albedo) and the infrared emissivity is <i>ε</i>,</p>
+<p class="eq"><i>T</i> = [(1 − <i>a</i>)<i>S</i> / (4<i>εσ</i>)]<sup>1/4</sup>.</p>
+<p>Reflecting sunlight cools the object. Emitting poorly in the infrared makes it hotter. Lowering a single emissivity is not how Earth’s atmosphere warms the ground.</p>
+</details>
+</aside>
+
+<h1 class="sec" id="earth">Can we estimate Earth’s temperature?</h1>
+<p>Earth reflects about 30% of the sunlight that hits it. That fraction is the albedo, <i>a</i> ≈ 0.30, so the planet absorbs (1 − <i>a</i>) ≈ 0.70 of the incident power. Define an <em>effective radiating temperature</em> by the infrared the planet actually sends to space:</p>
+<p class="eq" id="eq-earth"><i>σ T</i><sub>eff</sub><sup>4</sup> = (1 − <i>a</i>)<i>S</i>/4 ≈ 240 W m<sup>−2</sup>.<span class="eqno">(3)</span></p>
+<p>Equation (3) gives <i>T</i><sub>eff</sub> ≈ 255&nbsp;K. That is the temperature a blackbody would need in order to send the same total infrared to space. It is not a weather-station reading.</p>
+
+<figure>
+<img src="visual/temps-compared.svg" alt="255 K as what space receives, 288 K as the surface mean, and the Moon split between a hot day and a cold night">
+<figcaption>255&nbsp;K is a bookkeeping temperature for the planet as a whole. 288&nbsp;K is the surface mean. The Moon shares a similar global budget and still swings from a scorching day to a cryogenic night.</figcaption>
+</figure>
+
+<p>Rotation and the oceans already make Earth’s local temperature far smoother than the sunlight map. They still do not force a single temperature: equator and pole, day and night, land and sea all differ.</p>
+
+<p>The remaining gap from 255&nbsp;K to 288&nbsp;K is the atmosphere. The sketch below is the bookkeeping: the ground emits infrared; greenhouse gases absorb some of it and send some back down; what finally leaves for space comes from colder air higher up. The planet as a whole can still balance the sunlight it absorbs at 255&nbsp;K while the surface stays near 288&nbsp;K.</p>
+<figure id="fig-greenhouse">
+<img src="visual/greenhouse.svg" alt="Ground at 288 K emitting infrared; greenhouse gases send some back; space receives radiation as if from 255 K">
+<figcaption>Infrared from the ground is absorbed on the way out. Space receives radiation as if from 255&nbsp;K; the surface can remain near 288&nbsp;K. This is not “lowering a global emissivity.”</figcaption>
+</figure>
+
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>Whose temperature is 255&nbsp;K?</summary>
+<p><i>T</i><sub>eff</sub> is defined by <i>F</i><sub>OLR</sub> = <i>σT</i><sub>eff</sub><sup>4</sup>, not by a thermometer in a weather screen. In some infrared windows the surface is visible from space; in absorption bands the radiating level is high and cold. Later radiator calculations need the same bookkeeping — absorbed power, emitted power, and which surface is doing the emitting — not a climate model.</p>
+</details>
+</aside>
+
+<p>Earth and an orbital plant reject heat by the same physics: power in equals power out. Earth already has oceans, air, and a planetary radiating surface. An orbital facility must bring its own, as the comparison below sketches.</p>
+<figure id="fig-earth-orbit">
+<img src="visual/earth-vs-orbit.svg" alt="Earth uses atmosphere and oceans to redistribute heat; an orbital facility uses coolant and radiator panels">
+<figcaption>Both reject heat by radiation. Earth already has the infrastructure. An orbital facility must bring its own.</figcaption>
+</figure>
+
+<p>So what happens when we place a computer inside the sphere and switch it on? Every watt of computation is a watt of heat. In the sketch below, that extra power joins the sunlight on the left-hand side of (1). Either the temperature in (2) rises, or the radiating area must grow.</p>
+<figure id="fig-computer">
+<img src="visual/computer-inside.svg" alt="A sphere containing a computer, with sunlight in and extra thermal radiation out">
+<figcaption>The left-hand side of (1) gains computing power <i>P</i>. That is the next model on the map: the same energy balance, with heat of its own.</figcaption>
+</figure>
+
+<h1 class="sec" id="own-heat">What changes if the object generates its own heat?</h1>
+<p>The computer in the sphere is that extra power <i>P</i> on the left-hand side of (1). Sunlight still arrives on the silhouette; infrared still leaves the whole skin. Solving (1) for temperature,</p>
+<p class="eq" id="eq-compute"><i>T</i> = [<i>S</i>/(4<i>σ</i>) + <i>P</i>/(4<i>πR</i><sup>2</sup><i>σ</i>)]<sup>1/4</sup>.<span class="eqno">(4)</span></p>
+<p>The first term is the 278&nbsp;K of (2). The second is the computer. At a fixed 1&nbsp;GW, shrinking the sphere drives that second term up fast, because the same heat is leaving through less skin:</p>
+<table>
+<thead><tr><th>Radius</th><th>Temperature at 1&nbsp;GW</th></tr></thead>
+<tbody>
+<tr><td>10 m</td><td>1936 K</td></tr>
+<tr><td>100 m</td><td>619 K</td></tr>
+<tr><td>500 m</td><td>328 K</td></tr>
+<tr><td>1000 m</td><td>293 K</td></tr>
+</tbody>
+</table>
+<figure id="fig-radii">
+<img src="visual/compact-radii.svg" alt="Equilibrium temperature versus sphere radius at 1 gigawatt, with a dashed line at 323 kelvin">
+<figcaption>Equation (4) at 1&nbsp;GW, continuous sunlight. The dashed line is 323&nbsp;K, an electronics-like radiator temperature used later. A compact object that dumps a gigawatt into a small skin runs far hotter than electronics will tolerate.</figcaption>
+</figure>
+
+<div class="stage">
+  <h2 class="ui">Same load, two skins</h2>
+  <img class="fallback" src="visual/internal-heat.svg" alt="A 10 m sphere at 1936 K and a 500 m sphere at 328 K, both dissipating 1 GW">
+  <svg class="live" viewBox="0 0 680 320" role="img" aria-label="Compact versus large sphere at fixed computing load" id="heatScene"></svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Guess first: at 1&nbsp;GW, is a 100&nbsp;m sphere cooler than 400&nbsp;K?</p>
+    <label for="heatP">Thermal load <output id="heatPv"></output></label>
+    <input id="heatP" type="range" min="0" max="3.7" step="0.01" value="3">
+    <label for="heatR">Radius <output id="heatRv"></output></label>
+    <input id="heatR" type="range" min="10" max="1000" step="10" value="500">
+    <p class="readout" id="heatout" aria-live="polite"></p>
+  </div>
+  <figcaption>The same 1&nbsp;GW as the table, drawn as two spheres. Arrow lengths are schematic; temperatures are from (4).</figcaption>
+</div>
+
+<p class="insight">If heat is concentrated in a small volume, radiating area does not keep up. At fixed volumetric dissipation <i>P</i> ∝ <i>R</i><sup>3</sup>, the extra term only improves as <i>T</i> ∝ <i>R</i><sup>1/4</sup>. That is geometry, not a claim that every plant has constant density.</p>
+<p>Earth already has the opposite geometry: an enormous preexisting radiating surface. An illustrative 20&nbsp;TW of <em>additional</em> heat, spread over 5.1×10<sup>14</sup>&nbsp;m<sup>2</sup>, is 0.039 W m<sup>−2</sup> against about 239 W m<sup>−2</sup> of absorbed sunlight — a linearized <i>δT</i> ≈ 0.010&nbsp;K at 255&nbsp;K. This is a scale estimate, not a climate projection. Most terrestrial primary energy is already part of the solar budget; cities can still be hot locally. An orbital facility must bring its own skin.</p>
+
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>Where the extra term comes from</summary>
+<p>Power in = power out still — this is (1) with <i>P</i> added, which rearranges to (4):</p>
+<p class="eq">(<i>S</i>/4) · 4<i>πR</i><sup>2</sup> + <i>P</i> = 4<i>πR</i><sup>2</sup> <i>σT</i><sup>4</sup>.</p>
+<p>Loads of 1&nbsp;MW to 5&nbsp;GW below are illustrative. They are not demonstrated orbital plants.</p>
+</details>
+</aside>
+
+<h1 class="sec" id="radiator-area">How much radiating area would be required?</h1>
+<p>The compact sphere is too hot because it has too little skin. Give the heat somewhere else to leave.</p>
+<p>At a specified maximum temperature, you cannot reject heat <i>P</i> with less emitting area than</p>
+<p class="eq" id="eq-bound"><i>A</i> ≥ <i>P</i> / (<i>σT</i><sup>4</sup>).<span class="eqno">(5)</span></p>
+<p class="insight">Equation (5) is a lower bound on emitting area: a perfectly black surface, radiating from one side, looking at empty space. Real panels, a 2.7&nbsp;K background (negligible here), Earth shine, and sunlight only make the required area larger.</p>
+<p>Stefan–Boltzmann says a black surface at temperature <i>T</i> radiates <i>σT</i><sup>4</sup> per square metre. At 323&nbsp;K (50&nbsp;°C) that is 617 W m<sup>−2</sup>, so 1&nbsp;MW needs at least 1&nbsp;MW / 617 W m<sup>−2</sup> ≈ 1,620&nbsp;m² of that ideal emitting surface — the first column of the table. A real sheet can radiate from both faces and is not perfectly black. “Panel area” counts the sheet once, with two faces at emissivity 0.9, which is why that column is smaller. Photovoltaic area assumes 30% efficient cells in continuous face-on sunlight, with no environmental heat on the radiator.</p>
+<table>
+<thead><tr><th>Load</th><th>Ideal emitting area (m²)</th><th>Panel area (m²)</th><th>PV area (m²)</th></tr></thead>
+<tbody>
+<tr><td>1 MW</td><td>1,620</td><td>900</td><td>2,449</td></tr>
+<tr><td>40 MW</td><td>64,809</td><td>36,005</td><td>97,967</td></tr>
+<tr><td>100 MW</td><td>162,024</td><td>90,013</td><td>244,918</td></tr>
+<tr><td>1 GW</td><td>1,620,236</td><td>900,131</td><td>2,449,180</td></tr>
+<tr><td>5 GW</td><td>8,101,178</td><td>4,500,654</td><td>12,245,898</td></tr>
+</tbody>
+</table>
+
+<div class="stage">
+  <h2 class="ui">Area versus temperature</h2>
+  <img class="fallback" src="visual/radiator-bound.svg" alt="Radiator panel area per megawatt falling steeply as temperature rises">
+  <svg class="live" viewBox="0 0 680 320" role="img" aria-label="Radiator area versus temperature" id="radScene"></svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">If you raise the radiator from 300&nbsp;K to 373&nbsp;K, does the panel area fall by about half, or by more?</p>
+    <label for="radT">Radiator temperature <output id="radTv"></output></label>
+    <input id="radT" type="range" min="250" max="400" step="1" value="323">
+    <label for="radN">Radiating faces <output id="radNv"></output></label>
+    <input id="radN" type="range" min="1" max="2" step="1" value="2">
+    <p class="readout" id="radout" aria-live="polite"></p>
+  </div>
+  <figcaption>Shaded two-face panel at <i>ε</i> = 0.9, 1&nbsp;MW, no environmental heat. The curve is quantitative.</figcaption>
+</div>
+
+<p>For continuous sunlight on a facing square metre of solar cells, electrical power is <i>P</i> = <i>η S A</i><sub>PV</sub>, with efficiency <i>η</i>. Combined with a shaded radiator that emits from <i>n</i> faces (1 or 2) at infrared emissivity <i>ε</i>,</p>
+<p class="eq" id="eq-ratio"><i>A</i>/<i>A</i><sub>PV</sub> = <i>η S</i> / (<i>n ε σ T</i><sup>4</sup>).<span class="eqno">(6)</span></p>
+<p class="insight">Power cancels in (6). At 323&nbsp;K, two faces, <i>ε</i> = 0.9, and 30% cells, the ratio is about 0.37. Collection and rejection areas are the same order of magnitude — for 1&nbsp;MW and for 1&nbsp;GW. That is the distinctive estimate, not a mass budget. Eclipse, pointing, and housekeeping only increase collection. An illustrative 2 kg m<sup>−2</sup> on 0.90 km<sup>2</sup> is 1800 t of radiator surface at 1&nbsp;GW; 0.5–10 kg m<sup>−2</sup> is a sensitivity band, not a measured specification.</p>
+
+<figure id="fig-areas">
+<img src="visual/area-ratio.svg" alt="Two squares comparing photovoltaic area and radiator panel area for 1 MW">
+<figcaption>Equation (6) at 1&nbsp;MW, drawn at equal physical scale under the table’s assumptions. Areas are quantitative; the squares are not a layout.</figcaption>
+</figure>
+
+<aside class="layer layer-explore" data-layer="explore">
+<details>
+<summary>Load, environment, and mass</summary>
+<p class="prompt">Guess first: if you increase the thermal load from 1&nbsp;MW to 1&nbsp;GW, does the radiator-to-solar area ratio change?</p>
+<div class="controls">
+<label for="load">log<sub>10</sub> thermal load in MW <output id="loadv"></output></label>
+<input id="load" type="range" min="0" max="4" step="0.01" value="0">
+<label for="env">Absorbed environmental heat <output id="envv"></output></label>
+<input id="env" type="range" min="0" max="1361" step="1" value="0">
+<label for="mass">Illustrative areal mass <output id="massv"></output></label>
+<input id="mass" type="range" min="0.5" max="10" step="0.1" value="2">
+<p class="readout" id="loadout" aria-live="polite"></p>
+</div>
+<p class="note">Continuous normal sunlight; both faces see cold space when <i>n</i> = 2; PV efficiency 0.30. Environmental heat can wipe out net cooling.</p>
+</details>
+</aside>
+
+<h1 class="sec" id="earth-vs-space">Is cooling in space fundamentally different from cooling on Earth?</h1>
+<p class="insight">Air, rivers, and cooling towers redistribute heat. They do not delete it. The thermodynamic sink is the sky in both cases. Earth already has oceans, air, and 5.1×10<sup>14</sup>&nbsp;m<sup>2</sup> of radiating surface. An orbital facility must collect sunlight, move heat to a radiating surface, and look at cold sky, as the sketch below contrasts. “Free radiative cooling” is a misleading slogan: the sink is cold, but rejection still costs area that scales as <i>T</i><sup>−4</sup>.</p>
+
+<figure id="fig-earth-cool">
+<img src="visual/earth-cooling.svg" alt="Earth radiating from its whole surface; an orbital plant needing its own radiator">
+<figcaption>Conceptual comparison. Both reject heat by radiation; only Earth already owns the infrastructure.</figcaption>
+</figure>
+
+<h1 class="sec" id="sunlight">Can radiators operate while exposed to sunlight?</h1>
+<p>Solar light peaks near 0.50&nbsp;µm (5778&nbsp;K); thermal emission at 323&nbsp;K peaks near 9&nbsp;µm. Those spectra barely overlap, so a surface can reflect sunlight and still emit infrared — Kirchhoff’s law at each wavelength, not a single gray emissivity. Silvered FEP and related coatings exist; <i>α</i><sub>s</sub> = 0.1 and <i>ε</i> = 0.9 is an illustration, not a coupon measurement.</p>
+<p class="insight">Sunlight is a penalty, not a prohibition. At 323&nbsp;K and infrared emissivity 0.9, a two-sided panel with one face in sunlight still rejects about 975 W per square metre of panel — some 12% worse than both faces looking at empty space.</p>
+
+<div class="stage">
+  <h2 class="ui">Two spectra, two faces</h2>
+  <img class="fallback" src="visual/planck-spectra.svg" alt="Normalized Planck curves for 5778 K and 323 K versus logarithmic wavelength">
+  <svg class="live" viewBox="0 0 680 320" role="img" aria-label="Planck spectra and selective radiator in sunlight" id="selScene"></svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">At <i>α</i><sub>s</sub> = 0.1, is the sunlit two-face panel still more than 80% as effective as two shaded faces?</p>
+    <label for="selA">Solar absorptivity <output id="selAv"></output></label>
+    <input id="selA" type="range" min="0.02" max="0.9" step="0.01" value="0.1">
+    <p class="readout" id="selout" aria-live="polite"></p>
+  </div>
+  <figcaption>Left: sunlight and a 323&nbsp;K radiator occupy different wavelengths (quantitative shape). Right: heat rejected per square metre at 323&nbsp;K with infrared emissivity 0.9; the bars start at zero.</figcaption>
+</div>
+
+<p>Coplanar strips can use different coatings. A sandwich shares footprint but may sacrifice a face. Packed fins irradiate one another. Extra area is not free.</p>
+
+<h1 class="sec" id="shared-structure">Could solar panels and radiators share the same structure?</h1>
+<p>The two areas are comparable, so they might be the same object. Three coupling ideas are sketched below. Take a thermally coupled panel facing the Sun and put the computing heat back on that panel. Absorbed sunlight is <i>αS</i>, with <i>α</i> the fraction of sunlight the surface absorbs. Of that, <i>ηS</i> is electrical and returns as compute heat; (<i>α</i> − <i>η</i>)<i>S</i> never left as electricity. Inside this system boundary, all of <i>αS</i> thermalizes, so</p>
+<figure id="fig-geometries">
+<img src="visual/pv-radiator-geometries.svg" alt="Coplanar strips, a back-to-back sandwich, and interleaved fins">
+<figcaption>Conceptual artwork of three coupling ideas. Not coupons, and not flown blankets.</figcaption>
+</figure>
+<p class="eq" id="eq-combined"><i>T</i> = [<i>α S</i> / ((<i>ε</i><sub>f</sub> + <i>ε</i><sub>b</sub>)<i>σ</i>)]<sup>1/4</sup>.<span class="eqno">(7)</span></p>
+<p class="insight">Cell efficiency cancels from (7) — energy conservation, not a paradox. For <i>α</i> = <i>ε</i><sub>f</sub> = <i>ε</i><sub>b</sub> = 0.9 the panel sits at about 331&nbsp;K. That is a panel temperature, not a chip temperature. If only the back radiates, <i>T</i> rises by 2<sup>1/4</sup> to about 394&nbsp;K. Combined panels remain an exploratory concept.</p>
+
+<div class="stage">
+  <h2 class="ui">One sandwich, all the heat</h2>
+  <img class="fallback" src="visual/combined-panel.svg" alt="Photovoltaic face on a radiator back, with sunlight in and infrared out both sides">
+  <svg class="live" viewBox="0 0 680 300" role="img" aria-label="Combined photovoltaic and radiator panel" id="combScene"></svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">Guess whether a more efficient cell makes the panel cooler, if all of the electrical power is dissipated on the same panel.</p>
+    <label for="alpha">Solar absorptivity <output id="alphav"></output></label>
+    <input id="alpha" type="range" min="0.5" max="1" step="0.01" value="0.9">
+    <label for="eta">PV efficiency <output id="etav"></output></label>
+    <input id="eta" type="range" min="0.1" max="0.5" step="0.01" value="0.3">
+    <label for="eb">Rear IR emissivity <output id="ebv"></output></label>
+    <input id="eb" type="range" min="0.1" max="1" step="0.01" value="0.9">
+    <p class="readout" id="combout" aria-live="polite"></p>
+  </div>
+  <figcaption>Sunlight face-on; front infrared emissivity 0.9. The bars start at zero. Exporting electrical energy off the panel would change the temperature in (7).</figcaption>
+</div>
+
+<p>Chip junctions run hotter than the radiating surface by the heat flow times the thermal resistance between them. Cells also lose efficiency as they warm. Plumbing a lightweight array is a mass question, not a radiation one.</p>
+
+<h1 class="sec" id="iss">How do existing spacecraft move heat?</h1>
+<p>Radiation is the last step. Heat still has to travel from a chip to a panel. The NASA/Boeing Active Thermal Control System overview documents internal water loops, liquid-to-liquid interface exchangers, and external ammonia loops with deployable radiators rated up to 70&nbsp;kW. That is flown hardware at tens of kilowatts, not a megawatt demonstration — the photographs below are that hardware; the schematic after them is the cooling chain those radiators sit on. The photovoltaic thermal-control system cools power electronics, not the solar-cell faces themselves.</p>
+
+<figure class="photo">
+<img src="visual/photos/iss038e024901.jpg" alt="Photograph of an ISS truss radiator and a primary solar array, with Earth and the Sun in the background">
+<figcaption><strong>Photograph of flown hardware.</strong> ISS038-E-024901 (2 Jan 2014): a truss radiator and a primary solar array. Credit: NASA. Educational use; NASA is the source; no endorsement of this article is implied. <a href="https://www.nasa.gov/image-article/station-solar-arrays-radiator-panels/">Image article</a>.</figcaption>
+</figure>
+
+<figure class="photo">
+<img src="visual/photos/sts112-0203031.jpg" alt="Photograph of the International Space Station during STS-112">
+<figcaption><strong>Photograph of flown hardware.</strong> NASA image 0203031 (16 Oct 2002): the station during STS-112, the S-1 truss mission. Credit: NASA. Same reuse conditions. <a href="https://images.nasa.gov/details/0203031">images.nasa.gov</a>.</figcaption>
+</figure>
+
+<figure>
+<img src="visual/iss-loop.svg" alt="Cold plates, water loop, heat exchanger, ammonia loop, radiator">
+<figcaption>Conceptual schematic of the US-segment chain, not a manufacturer drawing. Water inside the crew volume; ammonia outside.</figcaption>
+</figure>
+
+<p>Scaling 70&nbsp;kW to 1&nbsp;GW is a factor of about 14,000. Nothing in the ISS manuals demonstrates that factor. Circulation rates and pump work belong with the later notes; they do not change the area bound.</p>
+
+<h1 class="sec" id="distributed">What happens if we distribute the computing hardware?</h1>
+<p class="insight">A compact volume can grow heat as <i>R</i><sup>3</sup> while skin grows only as <i>R</i><sup>2</sup> — that is why the 10&nbsp;m sphere in the 1&nbsp;GW table runs so hot. A sheet can grow computing, collection, and radiating area together. Under constant module conditions, equilibrium temperature need not grow with total deployed size, as the tiles below illustrate. That changes the scaling problem. It is not a reliability proof.</p>
+
+<div class="stage">
+  <h2 class="ui">Volume versus sheet</h2>
+  <img class="fallback" src="visual/architectures.svg" alt="A compact hot sphere beside a grid of photovoltaic and radiator modules">
+  <svg class="live" viewBox="0 0 680 320" role="img" aria-label="Compact volume versus tiled modules" id="archScene"></svg>
+  <div class="controls" data-layer="explore">
+    <p class="prompt">If each tile keeps the same temperature, does adding tiles raise the temperature of the array?</p>
+    <label for="tiles">Number of modules on a side <output id="tilesv"></output></label>
+    <input id="tiles" type="range" min="1" max="6" step="1" value="3">
+    <p class="readout" id="archout" aria-live="polite"></p>
+  </div>
+  <figcaption>Conceptual architecture. Mutual view factors, links, and faults are not drawn.</figcaption>
+</div>
+
+<p>Local loops can isolate a leak to one module. They do not, by themselves, make the system more reliable: networking, pointing, and faults remain. Google’s Suncatcher paper discusses a formation-flying cluster with optical links as a design study, not as a flown plant.</p>
+
+<h1 class="sec" id="constraints">What the models still omit</h1>
+<p>The sequence from a black sphere to a tiled sheet answers a physics question. It does not constitute a validated spacecraft design. Earth infrared and albedo in low orbit, eclipse, view factors, junction drop, photovoltaic derating, real areal mass, micrometeoroids, pointing, and maintenance can change areas by tens of percent to factors of a few. Economics is a lifecycle comparison of delivered computing work, not of electricity or of area. The last drawing collects the teaching model into tiles: sunlight, electricity, computation, coolant, thermal radiation.</p>
+
+<figure id="fig-facility">
+<img src="visual/modular-facility.svg" alt="Four conceptual modules with sunlight in, photovoltaic faces, computers, coolant loops, and infrared out">
+<figcaption>Conceptual artwork of the teaching model at the end of the sequence. Not ISS hardware, and not a proposed flight article.</figcaption>
+</figure>
+
+<h1 class="sec" id="conclusions">What conclusions are justified?</h1>
+<p>The Stefan–Boltzmann law is not by itself a prohibition on orbital computing. In an idealized, continuously illuminated, deep-space model, collection and rejection areas are comparable at electronics-like temperatures. That is established physics plus labeled assumptions.</p>
+<p>A sphere’s equilibrium temperature is independent of radius when sunlight and infrared both scale as area. A maximum temperature sets a lower bound on emitting area. Terrestrial cooling redistributes heat onto a planet that already radiates. Spectral selectivity lets a radiator operate in sunlight with a penalty, not a veto. Photovoltaic and radiator structures <em>could</em> share a panel; then efficiency drops out of <i>T</i> if the electrical energy returns as heat. Flown liquid cooling informs transport at tens of kilowatts. Distributed two-dimensional architectures change the scaling from volume to area. Square-kilometre radiators, combined blankets, and gigawatt clusters remain proposals or extrapolations.</p>
+
+<aside class="layer layer-explore" data-layer="explore">
+<details>
+<summary>Questions worth taking further</summary>
+<ol>
+<li>Derive the equilibrium temperature for an illuminated plate with different front and rear emissivities.</li>
+<li>Include Earth view factors and an eclipse duty cycle. How does the preferred architecture change between deep space, dawn–dusk sun-synchronous orbit, and low Earth orbit facing the planet?</li>
+<li>Compare a distributed 1&nbsp;MW module with a centralized 1&nbsp;GW plant on heat-transport distance and optical networking.</li>
+<li>What mass, not what area, is the right figure of merit once pumps, structure, and shielding are included?</li>
+</ol>
+</details>
+</aside>
+
+<p class="stop">Read mode ends here. Glossary, references, and the optional notes below do not change the conclusions.</p>
+
+<details class="back-matter" id="after">
+<summary>Further notes — uniformity, pumping, resistance, heat pumps</summary>
+<p>Technically interesting, easy to over-weight, and placed after the stopping point on purpose.</p>
+
+<h2 class="sec" id="uniform">Does the radiator temperature need to be uniform?</h2>
+<p>Because <i>σT</i><sup>4</sup> is convex, a surface that is half warm and half hot emits more than a uniform surface at the same <em>mean</em> temperature (536 vs 459 W m<sup>−2</sup> for 250&nbsp;K and 350&nbsp;K). At a fixed <em>maximum</em> temperature, an isothermal radiator at that maximum is optimal in this model. Maintaining a gradient is not free.</p>
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>Jensen’s inequality from convexity</summary>
+<p>A function is convex when its graph lies below every chord. For <i>f</i>(<i>T</i>) = <i>T</i><sup>4</sup>, <i>f</i>″ = 12<i>T</i><sup>2</sup> ≥ 0, so the area-averaged <i>T</i><sup>4</sup> is at least the fourth power of the area-averaged <i>T</i>.</p>
+</details>
+</aside>
+<aside class="layer layer-explore" data-layer="explore">
+<details>
+<summary>Convexity of T⁴</summary>
+<p class="prompt">Increase the temperature spread at fixed mean. Does the extra emitted flux grow slowly at first, then faster?</p>
+<div class="controls">
+<label for="mean">Mean temperature <output id="meanv"></output></label>
+<input id="mean" type="range" min="200" max="400" step="1" value="300">
+<label for="spread">Temperature deviation <output id="spreadv"></output></label>
+<input id="spread" type="range" min="0" max="150" step="1" value="50">
+<p class="readout" id="jensenout" aria-live="polite"></p>
+</div>
+</details>
+</aside>
+
+<h2 class="sec" id="coolant">How much pumping?</h2>
+<p>For single-phase ammonia at illustrative <i>c<sub>p</sub></i> = 4700 J kg<sup>−1</sup> K<sup>−1</sup>, <i>ρ</i> = 610 kg m<sup>−3</sup>, <i>ΔT</i> = 20&nbsp;K, a 70&nbsp;kW loop circulates about 0.74 kg s<sup>−1</sup>. Pump overhead is <i>Δp</i> / (<i>η</i><sub>p</sub> <i>ρ c<sub>p</sub> ΔT</i>): 0.50% at an assumed 2&nbsp;bar and <i>η</i><sub>p</sub> = 0.7. The pressure drop is an input, not a pipe calculation. Long manifolds favor local loops.</p>
+<aside class="layer layer-explore" data-layer="explore">
+<details>
+<summary>Ammonia flow and pumping overhead</summary>
+<p class="prompt">If you double the pressure drop, does the pump overhead double?</p>
+<div class="controls">
+<label for="mw">Thermal load <output id="mwv"></output></label>
+<input id="mw" type="range" min="0.1" max="40" step="0.1" value="1">
+<label for="dp">Pressure drop <output id="dpv"></output></label>
+<input id="dp" type="range" min="0.5" max="20" step="0.1" value="2">
+<label for="dt">Coolant temperature rise <output id="dtv"></output></label>
+<input id="dt" type="range" min="5" max="50" step="1" value="20">
+<label for="pe">Pump efficiency <output id="pev"></output></label>
+<input id="pe" type="range" min="0.3" max="0.95" step="0.01" value="0.7">
+<p class="readout" id="pumpout" aria-live="polite"></p>
+</div>
+</details>
+</aside>
+
+<h2 class="sec" id="resistance">Junction, coolant, radiator</h2>
+<p>The 331&nbsp;K sandwich and the 323&nbsp;K table are radiating-surface temperatures. Chip junctions run hotter by the heat flow times the thermal resistance from junction to radiator. Each heat exchanger spends temperature that the radiator cannot spend on the <i>T</i><sup>4</sup> in (5).</p>
+
+<h2 class="sec" id="heat-pumps">Could heat pumps shrink the radiator?</h2>
+<p>Raising the radiator temperature above the coolant temperature shrinks area but adds pump-or-compressor work that must itself be radiated. If the heat pump delivers only half of the reversible (Carnot) cooling performance, lifting coolant at 323&nbsp;K to a 373&nbsp;K radiator adds 31% extra power while the radiator area falls to about 74% of the passive 323&nbsp;K case. When the heat pump is at least a quarter as good as Carnot, the relative radiator area falls monotonically with lift; it never rebounds. Extra work shows up as growing solar area. This is not a mass optimum.</p>
+<aside class="layer layer-deeper" data-layer="deeper">
+<details>
+<summary>Heat-pump energy balance</summary>
+<p>Relative radiator area is (1 + <i>W</i>/<i>Q</i><sub>c</sub>)(<i>T</i><sub>c</sub>/<i>T</i><sub>h</sub>)<sup>4</sup>. Setting the logarithmic derivative to zero gives <i>ΔT</i> = <i>T</i><sub>c</sub>(1 − 4<i>χ</i>)/3. For <i>χ</i> &lt; 1/4 that critical lift is a maximum, not a minimum.</p>
+</details>
+</aside>
+<aside class="layer layer-explore" data-layer="explore">
+<details>
+<summary>Heat-pump trade-off</summary>
+<p class="prompt">At <i>χ</i> = 0.5, relative radiator area falls for every lift. Then set <i>χ</i> = 0.2: the ratio first rises, then falls.</p>
+<div class="controls">
+<label for="tc">Cold-side temperature <output id="tcv"></output></label>
+<input id="tc" type="range" min="280" max="350" step="1" value="323">
+<label for="lift">Temperature lift <output id="liftv"></output></label>
+<input id="lift" type="range" min="0" max="150" step="1" value="50">
+<label for="cop">Fraction of reversible cooling COP <output id="copv"></output></label>
+<input id="cop" type="range" min="0.2" max="1" step="0.01" value="0.5">
+<p class="readout" id="hpout" aria-live="polite"></p>
+</div>
+</details>
+</aside>
+</details>
+
+<details class="back-matter" id="glossary-wrap">
+<summary>Glossary</summary>
+<h1 id="glossary">Glossary</h1>
+<p>Terms used in these notes. The first group is for readers who may not have a physics background. The second is for physicists who may not work in planetary science or spacecraft engineering. Wikipedia articles are offered as starting points.</p>
+<h2 id="glossary-physics">Physics background</h2>
+<dl class="glossary">
+<dt id="glossary-kelvin">Absolute temperature (kelvin)</dt>
+<dd>Temperature measured from absolute zero. Radiation formulas use kelvin, not Celsius: 0&nbsp;°C&nbsp;=&nbsp;273.15&nbsp;K. The 323&nbsp;K radiator in the notes is 50&nbsp;°C. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Kelvin">Wikipedia: Kelvin</a></span></dd>
+<dt id="glossary-au">Astronomical unit (AU)</dt>
+<dd>The average Earth–Sun distance, about 150 million kilometres. The notes take 1&nbsp;AU as Earth’s orbit. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Astronomical_unit">Wikipedia: Astronomical unit</a></span></dd>
+<dt id="glossary-blackbody">Blackbody</dt>
+<dd>An idealized object that absorbs all incident radiation and emits a universal spectrum that depends only on temperature. Real surfaces emit less; that reduction is the emissivity. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Black-body_radiation">Wikipedia: Black-body radiation</a></span></dd>
+<dt id="glossary-stefan-boltzmann">Stefan–Boltzmann law</dt>
+<dd>A surface at absolute temperature <i>T</i> radiates energy at a rate <i>εσT</i><sup>4</sup> per unit area. The constant is <i>σ</i>&nbsp;=&nbsp;5.670374419×10<sup>−8</sup>&nbsp;W&nbsp;m<sup>−2</sup>&nbsp;K<sup>−4</sup>. Doubling temperature increases radiated power sixteenfold. This is the starting point of the notes. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Stefan%E2%80%93Boltzmann_law">Wikipedia: Stefan–Boltzmann law</a></span></dd>
+<dt id="glossary-thermal-radiation">Thermal radiation</dt>
+<dd>Electromagnetic radiation emitted because an object has a temperature. Everyday objects radiate mainly in the infrared; the Sun radiates mainly in the visible. In vacuum, radiation is how an orbital facility rejects waste heat. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Thermal_radiation">Wikipedia: Thermal radiation</a></span></dd>
+<dt id="glossary-solar-constant">Solar constant (total solar irradiance)</dt>
+<dd>Solar power per unit area at Earth’s distance, taken here as <i>S</i>&nbsp;=&nbsp;1361&nbsp;W&nbsp;m<sup>−2</sup>. A 1&nbsp;m² panel facing the Sun intercepts 1361&nbsp;W before conversion losses. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Solar_constant">Wikipedia: Solar constant</a></span></dd>
+<dt id="glossary-radiative-equilibrium">Radiative equilibrium</dt>
+<dd>A balance in which absorbed power equals emitted power, so temperature is steady. For an isothermal black sphere at 1&nbsp;AU this gives about 278&nbsp;K. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Earth%27s_energy_budget">Wikipedia: Earth’s energy budget</a></span></dd>
+<dt id="glossary-albedo">Albedo</dt>
+<dd>The fraction of incident sunlight that is reflected rather than absorbed. Higher albedo means a cooler equilibrium temperature, other things equal. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Albedo">Wikipedia: Albedo</a></span></dd>
+<dt id="glossary-emissivity">Emissivity (<i>ε</i>)</dt>
+<dd>The fraction of blackbody radiation a real surface actually emits, between 0 and 1. A polished metal can have low infrared emissivity; a thermal-control coating can have high infrared emissivity. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Emissivity">Wikipedia: Emissivity</a></span></dd>
+<dt id="glossary-kirchhoff">Kirchhoff’s law of thermal radiation</dt>
+<dd>At a given wavelength, absorptivity equals emissivity. A coating can still reflect sunlight while emitting strongly at thermal-infrared wavelengths, because those are different parts of the spectrum. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Kirchhoff%27s_law_of_thermal_radiation">Wikipedia: Kirchhoff's law of thermal radiation</a></span></dd>
+<dt id="glossary-gray-body">Gray body</dt>
+<dd>An idealization in which emissivity does not depend on wavelength. Useful for estimates; real spacecraft coatings are spectrally selective. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Grey_body">Wikipedia: Grey body</a></span></dd>
+<dt id="glossary-wien">Wien’s displacement law</dt>
+<dd>The wavelength of peak emission is inversely proportional to temperature. Sunlight (about 5800&nbsp;K) peaks near 0.5&nbsp;µm (visible); a 323&nbsp;K radiator peaks near 9&nbsp;µm (thermal infrared). <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Wien%27s_displacement_law">Wikipedia: Wien's displacement law</a></span></dd>
+<dt id="glossary-pv">Photovoltaic (PV) efficiency</dt>
+<dd>The fraction of incident sunlight converted to electrical power. The notes use an illustrative 30%. The remainder of the absorbed sunlight becomes heat in the array. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Photovoltaics">Wikipedia: Photovoltaics</a></span></dd>
+<dt id="glossary-heat-pump">Heat pump</dt>
+<dd>A device that moves heat from a colder object to a warmer one using work. A refrigerator is a heat pump. Raising radiator temperature can shrink radiator area, at the cost of extra power that must itself be radiated. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Heat_pump">Wikipedia: Heat pump</a></span></dd>
+<dt id="glossary-cop">Coefficient of performance (COP)</dt>
+<dd>For cooling, the heat removed from the cold side divided by the electrical work supplied. A reversible cooler has COP&nbsp;=&nbsp;<i>T</i><sub>c</sub>/(<i>T</i><sub>h</sub>&nbsp;−&nbsp;<i>T</i><sub>c</sub>). Real machines achieve only a fraction of that. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Coefficient_of_performance">Wikipedia: Coefficient of performance</a></span></dd>
+<dt id="glossary-jensen">Convex function and Jensen’s inequality</dt>
+<dd>A function is convex if every chord lies above the graph. Jensen’s inequality then says that the average of <i>f</i> is at least <i>f</i> of the average. Because <i>T</i><sup>4</sup> is convex, a nonuniform surface emits more than a uniform surface with the same mean temperature. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Jensen%27s_inequality">Wikipedia: Jensen's inequality</a> · <a href="https://en.wikipedia.org/wiki/Convex_function">Convex function</a></span></dd>
+<dt id="glossary-thermal-resistance">Thermal resistance</dt>
+<dd>In a lumped model, temperature drop equals heat flow times resistance: Δ<i>T</i>&nbsp;=&nbsp;<i>P R</i><sub>th</sub>. Electronics junctions run hotter than the radiator that dumps the heat. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Thermal_resistance">Wikipedia: Thermal resistance</a></span></dd>
+<dt id="glossary-watt">Power (watt)</dt>
+<dd>One watt is one joule per second. A 1&nbsp;MW computing load that becomes heat must be rejected at 1&nbsp;MW in steady state. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Watt">Wikipedia: Watt</a></span></dd>
+</dl>
+<h2 id="glossary-spacecraft">Planetary science and spacecraft terms</h2>
+<dl class="glossary">
+<dt id="glossary-bond-albedo">Bond albedo</dt>
+<dd>The fraction of all incident solar power, over all wavelengths and directions, that a planet or object scatters back to space. This is the albedo that belongs in a global energy budget, unlike geometric albedo (defined at a specific viewing angle and able to exceed 1). Earth’s Bond albedo is about 0.30. Named for George Phillips Bond. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Bond_albedo">Wikipedia: Bond albedo</a></span></dd>
+<dt id="glossary-view-factor">View factor</dt>
+<dd>The fraction of radiation leaving one surface that strikes another. Two radiator faces that see each other do not both see cold space, so tightly packed fins do not provide arbitrarily more cooling area. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/View_factor">Wikipedia: View factor</a></span></dd>
+<dt id="glossary-radiator">Spacecraft radiator</dt>
+<dd>A panel designed to dump waste heat by infrared emission. On Earth, cooling often uses air or water; in vacuum, radiation is how the facility as a whole rejects heat. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Spacecraft_thermal_control">Wikipedia: Spacecraft thermal control</a> · <a href="https://en.wikipedia.org/wiki/Radiative_cooling">Radiative cooling</a></span></dd>
+<dt id="glossary-osr">Optical solar reflector (OSR) and silvered FEP</dt>
+<dd>Spectrally selective thermal-control surfaces: low absorptivity in sunlight, high emissivity in the thermal infrared. Silvered fluorinated ethylene propylene (FEP) is a common NASA example. The notes’ <i>α</i><sub>s</sub>&nbsp;=&nbsp;0.1, <i>ε</i>&nbsp;=&nbsp;0.9 is an illustration of this class, not a measured coupon. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Optical_solar_reflector">Wikipedia: Optical solar reflector</a> · <a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">NASA thermal control overview</a></span></dd>
+<dt id="glossary-alpha-epsilon">Solar absorptivity versus infrared emissivity</dt>
+<dd>Because sunlight and waste-heat radiation occupy different wavelengths, a surface can reflect most sunlight while still emitting efficiently as a radiator. Kirchhoff’s law still holds at each wavelength.</dd>
+<dt id="glossary-leo">Low Earth orbit (LEO)</dt>
+<dd>Orbits of a few hundred to about two thousand kilometres altitude, with periods near 90 minutes. The International Space Station is in LEO. Earth occupies a large fraction of the sky, so Earth infrared and reflected sunlight can heat a radiator. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Low_Earth_orbit">Wikipedia: Low Earth orbit</a></span></dd>
+<dt id="glossary-sso">Sun-synchronous orbit, dawn–dusk</dt>
+<dd>A near-polar LEO whose orbital plane precesses so that the satellite stays near sunrise or sunset. It can see the Sun for most or all of every orbit, which is why several orbital-computing proposals prefer it. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Sun-synchronous_orbit">Wikipedia: Sun-synchronous orbit</a></span></dd>
+<dt id="glossary-geo">Geostationary orbit (GEO)</dt>
+<dd>An equatorial orbit at about 36,000&nbsp;km where the satellite appears fixed in the sky. Earth is smaller on the sky than in LEO; eclipses occur mainly near equinoxes. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Geostationary_orbit">Wikipedia: Geostationary orbit</a></span></dd>
+<dt id="glossary-eclipse">Eclipse (orbital)</dt>
+<dd>The interval when Earth blocks the Sun. In typical LEO this can be a few tens of minutes each orbit; dawn–dusk sun-synchronous orbits are chosen to reduce that. The calculators assume continuous sunlight unless environmental heating is added by hand.</dd>
+<dt id="glossary-olr">Earth outgoing longwave radiation</dt>
+<dd>Infrared emission from Earth to space, of order 240&nbsp;W&nbsp;m<sup>−2</sup> at the top of the atmosphere. A radiator facing Earth absorbs a view-factor-weighted fraction of this. It is not included numerically in the idealized tables. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Earth%27s_energy_budget">Wikipedia: Earth’s energy budget</a></span></dd>
+<dt id="glossary-heat-pipe">Heat pipe</dt>
+<dd>A sealed tube that moves heat by evaporation, vapour transport, and condensation, with liquid returned by capillary action and no mechanical pump. Common on spacecraft; capacity and length are limited. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Heat_pipe">Wikipedia: Heat pipe</a></span></dd>
+<dt id="glossary-cold-plate">Cold plate</dt>
+<dd>A metal plate with internal coolant passages, bolted to electronics so heat enters the fluid loop close to the chips.</dd>
+<dt id="glossary-heat-exchanger">Heat exchanger</dt>
+<dd>A device that transfers heat between two fluids without mixing them. The ISS uses liquid-to-liquid interface heat exchangers between internal water loops and external ammonia loops. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Heat_exchanger">Wikipedia: Heat exchanger</a> · <a href="https://en.wikipedia.org/wiki/International_Space_Station">International Space Station</a></span></dd>
+<dt id="glossary-iss-atcs">ISS active thermal control (IATCS, EATCS, PVTCS)</dt>
+<dd>Flown station systems: internal water loops (IATCS), external ammonia loops with deployable radiators rated at 70&nbsp;kW total (EATCS), and a separate photovoltaic thermal-control system for power electronics—not for cooling the solar cells themselves. This is demonstrated at tens of kilowatts, not at megawatts.</dd>
+<dt id="glossary-areal-mass">Areal mass</dt>
+<dd>Mass per unit area of a panel, in kg&nbsp;m<sup>−2</sup>. Multiplying radiator area by areal mass gives a surface-mass estimate. It does not include pumps, coolant inventory, or structure.</dd>
+<dt id="glossary-micrometeoroid">Micrometeoroid</dt>
+<dd>Millimetre-scale natural dust or debris that can puncture thin coolant tubes. Large fluid loops in orbit need redundancy and leak isolation. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Micrometeoroid">Wikipedia: Micrometeoroid</a></span></dd>
+<dt id="glossary-fso">Free-space optical communication</dt>
+<dd>Laser links through vacuum, proposed for connecting nearby computing satellites at very high bandwidth. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Free-space_optical_communication">Wikipedia: Free-space optical communication</a></span></dd>
+</dl>
+</details>
+
+<details class="back-matter" id="references-wrap">
+<summary>References and spacecraft manuals</summary>
+
+<h1 class="sec" id="references">References and spacecraft manuals</h1>
+<div class="thebibliography">
+<p>Google, <em>Towards a future space-based, highly scalable AI infrastructure system design</em> (2025), <a href="https://services.google.com/fh/files/misc/suncatcher_paper.pdf">https://services.google.com/fh/files/misc/suncatcher_paper.pdf</a>.</p>
+<p>Starcloud, <em>How data centres in space sustainably enable the AI revolution</em>, company concept discussion, <a href="https://www.starcloud.com/how-data-centres-in-space-sustainably-enable-the-ai-revolution">https://www.starcloud.com/how-data-centres-in-space-sustainably-enable-the-ai-revolution</a>.</p>
+<p>Starcloud, <em>Starcloud-2</em>, proposed hardware, <a href="https://www.starcloud.com/starcloud-2">https://www.starcloud.com/starcloud-2</a>.</p>
+<p>NASA, <em>Small Spacecraft Technology State of the Art: 7.0 Thermal Control</em>, <a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/</a>.</p>
+<p>Boeing/NASA, <em>Active Thermal Control System (ATCS) Overview</em>, especially pp. 1–6, <a href="https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf">https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf</a>.</p>
+<p>NASA, <em>Reference Guide to the International Space Station</em> (2015), thermal-control section, <a href="https://www.nasa.gov/wp-content/uploads/2017/09/np-2015-05-022-jsc-iss-guide-2015-update-111015-508c.pdf">https://www.nasa.gov/wp-content/uploads/2017/09/np-2015-05-022-jsc-iss-guide-2015-update-111015-508c.pdf</a>.</p>
+<p>NASA, <em>Station Solar Arrays and Radiator Panels</em> (2014), <a href="https://www.nasa.gov/image-article/station-solar-arrays-radiator-panels/">https://www.nasa.gov/image-article/station-solar-arrays-radiator-panels/</a>.</p>
+<p>NASA, STS-112 ISS photograph (2002), <a href="https://images.nasa.gov/details/0203031">https://images.nasa.gov/details/0203031</a>.</p>
+<p>NASA, <em>Images and Media Usage Guidelines</em>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">https://www.nasa.gov/nasa-brand-center/images-and-media/</a>.</p>
+</div>
+</details>
+
+<footer class="ui">
+<p>Calculations use <i>S</i> = 1361 W m<sup>−2</sup> and <i>σ</i> = 5.670374419×10<sup>−8</sup> W m<sup>−2</sup> K<sup>−4</sup>. These are first-principles models, not spacecraft designs. Views are personal and do not represent the University of Pittsburgh.</p>
+<p>NASA photographs: credit NASA; educational and informational use; no endorsement implied. Conceptual diagrams elsewhere are artwork, not engineering drawings.</p>
+<p class="mw-site"><a href="../../">Matter &amp; Wonder</a> · <a href="../../about/">About</a></p>
+</footer>
+
+</main>
+<script src="visual/kit.js"></script>
+</body>
+</html>

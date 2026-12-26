@@ -65,13 +65,14 @@ Do not display empty cards, “coming soon” placeholders, or the names of unpu
 - `index.html` — public homepage: Matter & Wonder wordmark, tagline, Feynman epigraph, introduction, author, verified links.
 - `about/index.html` — slightly longer about page.
 - `assets/css/site.css`, `assets/css/article.css` — shared design (navy, amber, paper).
-- `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid.
+- `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid and may include a preview image from the article.
 - `assets/js/article.js` — optional Read / Explore / Go deeper toggle.
 - `assets/images/emblem.svg` (source spiral), `emblem-dark.svg`, `favicon.svg`, `og.png` — branding. Preview: `docs/brand-preview.html`. Social card source: `docs/og.html`. Video still source: `docs/video-still.html`.
-- `explorations/catalog.json` — metadata for **published** pieces only. Optional `kind` and `featured`.
+- `explorations/catalog.json` — metadata for **published** pieces only. Optional `kind`, `featured`, `preview`, `subtitle`, `summary`, and `topics`.
 - `explorations/<slug>/` — approved copies (when they exist). Do not create empty `research/`, `teaching/`, or `software/` trees in advance.
 - `docs/article-shell.html` — reusable layout, not a published article.
 - `docs/publication.md` — import procedure.
+- `scripts/import_article.py` — dry-run import from an author-supplied path.
 
 Keep the stack static: HTML, CSS, a small amount of JavaScript, SVG. No build step and no JavaScript framework unless the author asks.
 
@@ -93,17 +94,18 @@ Comfortable reading width, responsive layout, accessible contrast, and self-cont
 
 ## Publication approval workflow
 
-Incoming article files should arrive through the private repository’s allowlisted publication script (`scripts/publish.py` or equivalent), which dry-runs by default. See `docs/publication.md`.
+See `docs/publication.md`. Use this repository’s `scripts/import_article.py` (dry-run by default) **or** the private repository’s `scripts/publish.py`. Both require an exact source path supplied by the author. Do not search for the package.
+
+Preferred first-article URL: `/explorations/orbital-data-centers/`. Do not create that directory or list the title in `catalog.json` until the approved package is imported.
 
 Before any release:
 
-1. The author names the article and explicitly approves publication.
-2. Copy only the allowlisted artifacts into `explorations/<slug>/`.
-3. Check relative paths, assets, links, private-content leakage, desktop and mobile layout, and JavaScript.
-4. Update `explorations/catalog.json` for that article only.
-5. Preserve already published articles.
-
-Commit, push, deploy, or rewrite Git history only when the author explicitly asks. Never do those as a side effect of local design work.
+1. The author names the article, gives the exact path, and explicitly approves publication.
+2. Copy only the allowlisted artifacts into `explorations/<slug>/`. Do not rewrite scientific content or simulations.
+3. Check relative paths, assets, links, private-content leakage, desktop and mobile layout, JavaScript, reading modes, math, metadata, and console errors.
+4. Update `explorations/catalog.json` for that article only (`featured: true` for the first exploration).
+5. Preview the whole site locally. Preserve already published articles.
+6. Stop for author review. Commit and push only when asked.
 
 ## Filesystem privacy
 
