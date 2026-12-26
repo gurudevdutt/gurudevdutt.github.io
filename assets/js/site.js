@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   var stored = null;
-  try { stored = localStorage.getItem("pe-theme"); } catch (e) {}
+  try { stored = localStorage.getItem("mw-theme") || localStorage.getItem("pe-theme"); } catch (e) {}
   if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
 
   function currentTheme() {
@@ -12,7 +12,7 @@
 
   function setTheme(next) {
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("pe-theme", next); } catch (e) {}
+    try { localStorage.setItem("mw-theme", next); } catch (e) {}
     var btn = document.querySelector("[data-theme-toggle]");
     if (btn) {
       btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
@@ -28,15 +28,19 @@
 
   setTheme(currentTheme());
 
-  function card(article) {
+  function kicker(item) {
+    var kind = item.kind && String(item.kind).replace(/^\w/, function (c) { return c.toUpperCase(); });
+    return kind || item.audience || item.topics || "Exploration";
+  }
+
+  function card(article, featured) {
     var a = document.createElement("a");
-    a.className = "article-card";
+    a.className = featured ? "article-card featured-card" : "article-card";
     a.href = article.url;
-    a.innerHTML =
-      '<span class="kicker"></span><h3></h3><p></p>';
-    a.querySelector(".kicker").textContent = article.audience || article.topics || "Exploration";
+    a.innerHTML = '<span class="kicker"></span><h3></h3><p></p>';
+    a.querySelector(".kicker").textContent = kicker(article);
     a.querySelector("h3").textContent = article.title;
-    a.querySelector("p").textContent = article.summary || "";
+    a.querySelector("p").textContent = article.subtitle || article.summary || "";
     return a;
   }
 
@@ -51,13 +55,18 @@
         return item && item.published === true && item.title && item.url;
       });
       if (!published.length) return;
+      published.sort(function (a, b) {
+        return (b.featured === true) - (a.featured === true);
+      });
       var grid = mount.querySelector(".article-grid");
       if (!grid) {
         grid = document.createElement("div");
         grid.className = "article-grid";
         mount.appendChild(grid);
       }
-      published.forEach(function (item) { grid.appendChild(card(item)); });
+      published.forEach(function (item, i) {
+        grid.appendChild(card(item, item.featured === true && i === 0));
+      });
       mount.hidden = false;
     })
     .catch(function () { /* Keep the homepage usable if the catalog is absent. */ });

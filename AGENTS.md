@@ -5,11 +5,30 @@ Canonical persistent instructions for this repository. Compatible with Cursor an
 **Repository type:** public website (publication destination)  
 **Role file:** `REPO_ROLE` contains `publication-destination`
 
-This is the public GitHub Pages site for **Physics Explorations** (`https://gurudevdutt.github.io/`). Treat it as a publication destination, not a development workspace. Individual articles are developed and reviewed in separate private repositories.
+This is the public GitHub Pages site for **Matter & Wonder** (`https://gurudevdutt.github.io/`). Treat it as a publication destination, not a development workspace. It is Gurudev Dutt’s personal scientific website: physicist, researcher, educator, and scientific software developer. Author identity: **Gurudev Dutt — Physics, Research & Computation**. The site complements, and does not replace, University of Pittsburgh pages. Individual pieces are developed and reviewed in separate private repositories.
+
+## Identity
+
+- **Name:** Matter & Wonder
+- **Tagline:** The wonder of complexity. The power of simplicity. The joy of discovery.
+- **Epigraph:** “atoms with consciousness … matter with curiosity.” — Richard P. Feynman, *The Value of Science* (1955). Link the attribution to the original *Engineering and Science* scan. The name is inspired by that sentiment.
+- **Emblem:** golden-angle spiral of blue (`#3984cb`) and amber (`#c69c4e`) particles, θₙ = nπ(3−√5), rₙ ∝ √n. Canonical source: `assets/images/emblem-source.svg` (also `emblem.svg`). Dark companion: `emblem-dark.svg` (same points, raised faint opacities). Favicon: simplified subsample on a navy tile. Do not replace this with a conventional atom-orbit logo. Do not flatten the title into a raster; keep the emblem and HTML wordmark separate.
+- **Palette:** emblem blue and amber, warm paper / navy neutrals. Light and dark.
+- **Wordmark:** “Matter & Wonder” set in site typography, with an amber ampersand.
+
+“Explorations” remains a **content category** for interactive scientific articles (`explorations/<slug>/`, catalog `kind: exploration`). It is not the site brand.
 
 ## Purpose
 
-Physics Explorations communicates both physics and the methodology of physical reasoning:
+Matter & Wonder communicates physics, the methodology of physical reasoning, and why that work is worth doing:
+
+- Curiosity: the richness and beauty of the natural world.
+- Reasoning: simplified models, mathematical arguments, experiments, and computation.
+- Discovery: unexpected relationships, emergent phenomena, and connections between apparently unrelated systems.
+
+A recurring public theme is the relationship between simplicity and complexity: how a few principles can give rise to richness, how much a simplified model can explain, why different systems sometimes share universal behavior, and which details can be discarded.
+
+How an exploration proceeds:
 
 - Begin with interesting questions.
 - Construct the simplest useful physical model.
@@ -21,7 +40,11 @@ Physics Explorations communicates both physics and the methodology of physical r
 
 Start simple. Extract insight. Challenge assumptions. Refine the model.
 
-The public site should invite exploration. It should not reproduce internal editorial guidelines, agent logs, or private review notes.
+The public site should feel like an invitation from a physicist. It is not exclusively a tutorial or course collection. Over time it may hold interactive explorations, explanations of the author’s research (including quantum sensing and quantum optics), teaching demonstrations, scientific software, commentary, and short videos — **only** as finished, explicitly approved pieces. The site should grow as a byproduct of research, teaching, computation, and curiosity.
+
+Do not create empty sections, placeholder projects, or a publication calendar. Do not announce unfinished courses or articles. Do not import the laboratory website or unpublished research, internal notes, experimental data, or collaborator materials without explicit authorization. Do not add infrastructure for hypothetical future requirements.
+
+Keep planned-article source lists and lecture notes out of public pages; they belong in private development repositories or the author’s private notes.
 
 ## Public publication vs private development
 
@@ -33,23 +56,26 @@ The public site should invite exploration. It should not reproduce internal edit
 
 Do not develop new scientific articles here. Do not import unfinished content. Do not reach into a private repository unless the author gives an **exact path** and asks for an approved import.
 
-The first article, “Can We Cool a Data Center in Space?”, and other unpublished projects must not appear on this site until the author explicitly approves them. Do not display empty cards, “coming soon” placeholders, or the names of unpublished projects on public pages.
+The first article, “Can We Cool a Data Center in Space?” (*How far can elementary physics take us?*), must not appear on public pages until the author explicitly approves publication of the approved package. When it arrives, feature it prominently via `featured: true` in `explorations/catalog.json`. Do not independently rewrite its scientific content or modify its interactive models.
+
+Do not display empty cards, “coming soon” placeholders, or the names of unpublished projects on public pages.
 
 ## Homepage and article presentation
 
-- `index.html` — public homepage: title, subtitle, short philosophy, author, verified links.
+- `index.html` — public homepage: Matter & Wonder wordmark, tagline, Feynman epigraph, introduction, author, verified links.
 - `about/index.html` — slightly longer about page.
-- `assets/css/site.css`, `assets/css/article.css` — shared design.
-- `assets/js/site.js` — theme toggle and catalog rendering.
+- `assets/css/site.css`, `assets/css/article.css` — shared design (navy, amber, paper).
+- `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid.
 - `assets/js/article.js` — optional Read / Explore / Go deeper toggle.
-- `explorations/catalog.json` — metadata for **published** articles only.
-- `explorations/<slug>/` — approved article copies (when they exist).
+- `assets/images/emblem.svg` (source spiral), `emblem-dark.svg`, `favicon.svg`, `og.png` — branding. Preview: `docs/brand-preview.html`. Social card source: `docs/og.html`. Video still source: `docs/video-still.html`.
+- `explorations/catalog.json` — metadata for **published** pieces only. Optional `kind` and `featured`.
+- `explorations/<slug>/` — approved copies (when they exist). Do not create empty `research/`, `teaching/`, or `software/` trees in advance.
 - `docs/article-shell.html` — reusable layout, not a published article.
 - `docs/publication.md` — import procedure.
 
 Keep the stack static: HTML, CSS, a small amount of JavaScript, SVG. No build step and no JavaScript framework unless the author asks.
 
-The homepage article grid stays **hidden** while `catalog.json` has no published entries. Do not add a public empty collection page.
+The homepage article grid stays **hidden** while `catalog.json` has no published entries.
 
 Article pages may include title, subtitle, author, date, lede, figures, interactive SVG/JS, optional reading modes, references, PDF, and video. Not every article needs every feature. Simulations and scientific logic stay inside the article directory. Shared files provide chrome only.
 
@@ -93,4 +119,4 @@ This repository must remain physically separate from private development trees. 
 
 ## GitHub Pages
 
-User site `gurudevdutt.github.io`, served from the `main` branch root. Keep `.nojekyll` so GitHub serves static HTML, CSS, and JavaScript. Do not enable a second Pages source or add unpublished project paths.
+User site `gurudevdutt.github.io`, served from the `main` branch root. Keep `.nojekyll` so GitHub serves static HTML, CSS, and JavaScript. Do not enable a second Pages source or add unpublished project paths. Preserve existing URLs.

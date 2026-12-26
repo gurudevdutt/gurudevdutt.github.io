@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand preview — Matter &amp; Wonder</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --navy: #10161f;
+      --ink: #172033;
+      --muted: #5c6573;
+      --amber: #c69c4e;
+      --blue: #3984cb;
+      --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --serif: "Iowan Old Style", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 var(--sans);
+    }
+    main { width: min(72rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    h1 { font-family: var(--serif); font-size: 2rem; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+    .lede { color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+    h2 { font-family: var(--serif); font-size: 1.2rem; margin: 2rem 0 0.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+    figure {
+      margin: 0;
+      background: #fff;
+      border: 1px solid #d8d0c2;
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    figure.dark { background: var(--navy); color: #e8edf3; border-color: #2c3644; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.7rem; font-size: 0.82rem; color: var(--muted); }
+    figure.dark figcaption { color: #9aa6b5; }
+    .nav-row { display: flex; align-items: center; gap: 0.7rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 650; }
+    .nav-row img { width: 2.2rem; height: 2.2rem; }
+    .amp { color: var(--amber); font-weight: 500; }
+    .tile { width: 4rem; height: 4rem; border-radius: 0.9rem; }
+    code { font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Matter &amp; Wonder — emblem preview</h1>
+    <p class="lede">Original golden-angle spiral retained as <code>assets/images/emblem-source.svg</code> and <code>emblem.svg</code>. Coordinates are unchanged. Title type is live HTML, not baked into the image.</p>
+
+    <h2>Source (homepage / large)</h2>
+    <div class="grid">
+      <figure>
+        <img src="../assets/images/emblem.svg" alt="Emblem on light paper">
+        <figcaption>Light background — 101 particles, θₙ = nπ(3−√5), rₙ ∝ √n. Blue #3984cb, amber #c69c4e.</figcaption>
+      </figure>
+      <figure class="dark">
+        <img src="../assets/images/emblem-dark.svg" alt="Emblem on dark navy">
+        <figcaption>Dark background — same points; faint opacities raised so the spiral still reads.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Compact navigation</h2>
+    <div class="grid">
+      <figure>
+        <div class="nav-row">
+          <img src="../assets/images/emblem.svg" alt="">
+          Matter <span class="amp">&amp;</span> Wonder
+        </div>
+        <figcaption>Wordmark uses site typography. Emblem is a separate SVG.</figcaption>
+      </figure>
+      <figure class="dark">
+        <div class="nav-row">
+          <img src="../assets/images/emblem-dark.svg" alt="">
+          Matter <span class="amp">&amp;</span> Wonder
+        </div>
+        <figcaption>Same pairing on navy.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Favicon (simplified subsample)</h2>
+    <div class="grid">
+      <figure>
+        <img class="tile" src="../assets/images/favicon.svg" alt="Favicon">
+        <figcaption>Center, large grains, and every fourth small grain on a navy tile. Same rule and palette.</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

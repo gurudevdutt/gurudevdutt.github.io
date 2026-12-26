@@ -1,23 +1,25 @@
-# Physics Explorations
+# Matter & Wonder
 
 Public site: <https://gurudevdutt.github.io/>
 
-Discovering how the world works, one model at a time.
+The wonder of complexity.  
+The power of simplicity.  
+The joy of discovery.
 
-Physics Explorations is a collection of visually rich, scientifically careful interactive physics articles. Each exploration starts from a question, writes the simplest useful model, and only then adds complexity.
+**Matter & Wonder** is Gurudev Dutt’s personal scientific website: physics, research, and computation. It explores the relationship between simplicity and complexity in nature. It complements University of Pittsburgh pages; it does not replace them.
 
-This GitHub Pages repository is the **public home** of the collection. Individual articles are written in separate private repositories and copied here only after explicit approval.
+Interactive explorations and other finished work are written in separate private repositories and copied here only after explicit approval. Unfinished work is not listed.
 
 ## Layout
 
 ```
 index.html                 Homepage
-about/                     About the collection and the author
-explorations/catalog.json  Published-article index (empty until a release)
-explorations/<slug>/       Approved articles (when they exist)
-assets/css|js|images       Shared design and a small amount of JavaScript
+about/                     About the site and the author
+explorations/catalog.json  Published-piece index (empty until a release)
+explorations/<slug>/       Approved interactive explorations (when they exist)
+assets/css|js|images       Shared design; golden-angle emblem (source + dark + favicon); social preview
 docs/article-shell.html    Reusable article layout (not a published article)
-docs/publication.md        How to import an approved article
+docs/publication.md        How to import an approved piece
 AGENTS.md                  Instructions for coding agents
 ```
 
@@ -26,6 +28,7 @@ There is no build step. GitHub Pages serves the files as written. Keep `.nojekyl
 ## Author
 
 **Gurudev Dutt**  
+Physics, Research & Computation  
 Associate Professor of Physics and Astronomy  
 University of Pittsburgh
 

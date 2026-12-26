@@ -1,6 +1,8 @@
 # Publishing an approved article
 
-This public repository is a **publication destination**. Individual articles are written and reviewed in separate **private** repositories. Copy an article here only after the author has explicitly approved that specific article for public release.
+This public repository is the **Matter & Wonder** publication destination: Gurudev Dutt’s personal scientific website. Individual pieces are written and reviewed in separate **private** repositories. Copy something here only after the author has explicitly approved that specific piece for public release. Do not import the laboratory website, unpublished research, internal notes, experimental data, or collaborator materials.
+
+The first planned featured exploration is “Can We Cool a Data Center in Space?” Do not import it, name it on public pages, or rewrite its science until the author delivers an approved package and asks for publication. When that happens, copy allowlisted files into `explorations/<slug>/`, set `"kind": "exploration"` and `"featured": true` in the catalog, and leave interactive models untouched.
 
 This document is the procedure. It does not authorize a release. Do not import, commit, push, or deploy anything unless the author has named the article and asked for publication.
 
@@ -76,6 +78,9 @@ The reusable layout lives in `docs/article-shell.html`. Article-specific simulat
 {
   "title": "Public title",
   "slug": "short-slug",
+  "kind": "exploration",
+  "featured": false,
+  "subtitle": "optional one-line claim",
   "summary": "One or two sentences for the homepage card.",
   "topics": "optional short topic list",
   "audience": "optional audience hint",
@@ -88,7 +93,7 @@ The reusable layout lives in `docs/article-shell.html`. Article-specific simulat
 }
 ```
 
-Omit optional keys, or set them to `null`, when the artifact does not exist. The homepage renders a card only when `published` is true and both `title` and `url` are present.
+`kind` is optional. Use it when a piece is not an exploration (for example `research`, `teaching`, `software`, `commentary`, `video`). The homepage is a single grid of published cards; do not add empty category sections. Omit optional keys, or set them to `null`, when the artifact does not exist. The homepage renders a card only when `published` is true and both `title` and `url` are present.
 
 ## After publication
 
