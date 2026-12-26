@@ -39,6 +39,8 @@ University of Pittsburgh
 
 The views expressed on this website are personal and do not represent official positions of the University of Pittsburgh.
 
+How the site is developed, including the use of computational and AI-assisted tools, is described on the [About](https://gurudevdutt.github.io/about/) page.
+
 ## For agents and collaborators
 
 Read `AGENTS.md` before changing the site. Do not push, deploy, or import an article unless the author has asked. The publication procedure is in `docs/publication.md`.

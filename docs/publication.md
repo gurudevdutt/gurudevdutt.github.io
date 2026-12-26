@@ -8,6 +8,8 @@ Do not search the author’s home directory, cloud storage, or other repositorie
 
 Do not independently rewrite an article, recreate its simulations, or change its scientific conclusions. Shared site CSS and JavaScript are chrome only. Article simulations stay inside the article directory.
 
+Do not add “developed with AI” lines under article titles or bylines. Authorship is Gurudev Dutt. Methodology is described on the About page. Keep article-specific acknowledgments only when they arrive with the approved package.
+
 ## First exploration (when approved)
 
 Preferred public URL:

@@ -63,7 +63,7 @@ Do not display empty cards, “coming soon” placeholders, or the names of unpu
 ## Homepage and article presentation
 
 - `index.html` — public homepage: Matter & Wonder wordmark, tagline, Feynman epigraph, introduction, author, verified links.
-- `about/index.html` — slightly longer about page.
+- `about/index.html` — slightly longer about page, including the site-wide note on AI-assisted development.
 - `assets/css/site.css`, `assets/css/article.css` — shared design (navy, amber, paper).
 - `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid and may include a preview image from the article.
 - `assets/js/article.js` — optional Read / Explore / Go deeper toggle.
@@ -91,6 +91,14 @@ Comfortable reading width, responsive layout, accessible contrast, and self-cont
 - Test interactive simulations against analytical results before release.
 - Use only verified public profile and contact links. Do not invent affiliations, phone numbers, or lab URLs.
 - Attribute the author as Gurudev Dutt. Note that views are personal and do not represent the University of Pittsburgh.
+- Do not add AI acknowledgment statements beneath article titles or bylines. The About page carries the general statement of methodology. Article-specific acknowledgments belong in an article only when the author includes them for that piece.
+- Be transparent about AI-assisted tools without making AI the defining identity of the website. Do not add prominent AI badges, logos, or repetitive acknowledgments.
+- Evaluate scientific content on the correctness of its reasoning, calculations, assumptions, and conclusions.
+- Independently verify AI-generated calculations, scientific claims, references, illustrations, and numerical simulations before publication.
+- Never invent references, experimental results, or supporting evidence.
+- Retain records of AI-assisted development and scientific review in the private development repositories. Do not copy those records onto public pages.
+- Provide additional disclosure when required by academic, institutional, or publication policies.
+- The human author retains final editorial authority and responsibility.
 
 ## Publication approval workflow
 
