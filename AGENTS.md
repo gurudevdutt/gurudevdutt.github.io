@@ -67,12 +67,14 @@ Do not display empty cards, “coming soon” placeholders, or the names of unpu
 - `assets/css/site.css`, `assets/css/article.css` — shared design (navy, amber, paper).
 - `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid and may include a preview image from the article.
 - `assets/js/article.js` — optional Read / Explore / Go deeper toggle.
-- `assets/images/emblem.svg` (source spiral), `emblem-dark.svg`, `favicon.svg`, `og.png` — branding. Preview: `docs/brand-preview.html`. Social card source: `docs/og.html`. Video still source: `docs/video-still.html`.
+- `assets/images/emblem.svg` (source spiral), `emblem-dark.svg`, `favicon.svg`, `og.png` — branding. Preview: `docs/brand-preview.html`. Social card source: `docs/og.html` (1200×630 PNG). Article cards: `explorations/<slug>/og-preview.png` from `docs/og-<slug>.html`. Video still source: `docs/video-still.html`.
 - `explorations/catalog.json` — metadata for **published** pieces only. Optional `kind`, `featured`, `preview`, `subtitle`, `summary`, and `topics`.
 - `explorations/<slug>/` — approved copies (when they exist). Do not create empty `research/`, `teaching/`, or `software/` trees in advance.
 - `docs/article-shell.html` — reusable layout, not a published article.
 - `docs/publication.md` — import procedure.
 - `scripts/import_article.py` — dry-run import from an author-supplied path.
+
+Python for `scripts/` uses `.venv` at the repository root. Create it with `python3 -m venv .venv` if it is missing; run `scripts/import_article.py` with `.venv/bin/python`. Do not commit `.venv`. The public site has no Python runtime.
 
 Keep the stack static: HTML, CSS, a small amount of JavaScript, SVG. No build step and no JavaScript framework unless the author asks.
 

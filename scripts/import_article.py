@@ -28,6 +28,7 @@ DEFAULT_ALLOW = (
     "index.html",
     "preview.svg",
     "preview.png",
+    "og-preview.png",
     "visual/",
 )
 

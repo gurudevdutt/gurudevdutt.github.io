@@ -113,9 +113,20 @@ Then:
 - Math renders (MathML or the article’s self-contained form). Do not add a CDN typesetter unless asked.
 - Desktop (~1200px) and mobile (~390px): no horizontal overflow; controls usable; keyboard can reach modes and interactive widgets.
 - Light and dark appearance remain legible.
-- Page `<title>`, description, and optional `og:image` (an approved scientific illustration, not a private photo).
+- Page `<title>`, description, and social cards. Each published article needs a dedicated **1200×630 PNG** (`og-preview.png`) and absolute Open Graph / Twitter URLs. Do not point `og:image` at an SVG; many platforms ignore it.
 - Browser console is free of load errors for article assets.
 - Existing published articles still load.
+
+Social metadata on every public page (absolute URLs only):
+
+```
+og:type, og:site_name, og:title, og:description, og:url
+og:image, og:image:type, og:image:width, og:image:height, og:image:alt
+twitter:card = summary_large_image
+twitter:title, twitter:description, twitter:image
+```
+
+Article image URL form: `https://gurudevdutt.github.io/explorations/<slug>/og-preview.png`. Homepage and About use `https://gurudevdutt.github.io/assets/images/og.png`. Source layouts live in `docs/og.html` and `docs/og-orbital-data-centers.html`.
 
 ## Catalog fields
 
