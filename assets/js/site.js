@@ -61,6 +61,11 @@
 
   var mount = document.querySelector("[data-article-index]");
   if (!mount) return;
+  var existing = mount.querySelector(".article-grid .article-card");
+  if (existing) {
+    mount.hidden = false;
+    return;
+  }
   var src = mount.getAttribute("data-src") || "explorations/catalog.json";
   fetch(src, { cache: "no-store" })
     .then(function (res) { return res.ok ? res.json() : { articles: [] }; })

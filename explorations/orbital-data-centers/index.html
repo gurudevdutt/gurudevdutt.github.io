@@ -11,13 +11,12 @@
 <meta property="og:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
 <meta property="og:url" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/">
 <meta property="og:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
+<meta property="og:image:alt" content="Equal-scale squares of solar collection and radiator area for a 1 GW load">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Can We Cool a Data Center in Space?">
 <meta name="twitter:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
 <meta name="twitter:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
-<title>Can We Cool a Data Center in Space? — Matter &amp; Wonder</title>
 <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="visual/kit.css">
 <style>
 /* Site chrome only. Scientific figures and kit.js stay as imported. */
 .skip{
@@ -37,15 +36,14 @@
 footer.ui .mw-site{margin-top:.65em}
 footer.ui .mw-site a{color:inherit}
 </style>
+<title>Can We Cool a Data Center in Space? — Matter &amp; Wonder</title>
+<link rel="stylesheet" href="visual/kit.css">
 </head>
 <body>
 <a class="skip ui" href="#title">Skip to article</a>
 <div class="mode-bar ui" role="region" aria-label="Reading mode">
   <div class="mode-bar-inner">
-    <a class="mw-home" href="../../">
-      <img src="../../assets/images/emblem.svg" width="34" height="34" alt="">
-      <span class="mw-label">Matter <span class="amp">&amp;</span> Wonder</span>
-    </a>
+    <a class="mw-home" href="../../"><img src="../../assets/images/emblem.svg" width="34" height="34" alt=""><span class="mw-label">Matter <span class="amp">&amp;</span> Wonder</span></a>
     <div class="mode-switch" role="radiogroup" aria-label="Presentation mode">
       <button type="button" role="radio" data-mode="read" aria-checked="true">Read</button>
       <button type="button" role="radio" data-mode="explore" aria-checked="false">Explore</button>
@@ -58,7 +56,8 @@ footer.ui .mw-site a{color:inherit}
 <div class="eyebrow">Explorations</div>
 <h1 id="title">Can We Cool a Data Center in Space?</h1>
 <p class="subtitle">How far can elementary physics take us?</p>
-<p class="byline">Gurudev Dutt · 26 December 2026</p>
+<p class="byline">Gurudev Dutt · 26 December 2026 · About 15 min read</p>
+<p class="ack">Developed by Gurudev Dutt in conversation with ChatGPT.</p>
 </header>
 
 <section class="short-answer" id="short-answer" aria-labelledby="short-answer-title">
@@ -87,11 +86,6 @@ footer.ui .mw-site a{color:inherit}
 <a href="#constraints">Constraints</a>
 <a href="#conclusions">Conclusions</a>
 </nav>
-
-<figure class="hero">
-<img src="visual/hero-progression.svg" alt="Conceptual progression from a sunlit black sphere to a modular orbital computing facility">
-<figcaption>Nine teaching models, one energy balance: from a sunlit sphere to a modular facility. Conceptual artwork, not a spacecraft design and not a photograph.</figcaption>
-</figure>
 <p class="how">Temperatures here are <a href="#glossary-kelvin">kelvin</a>, counted from absolute zero. A comfortable room is about 300&nbsp;K (27&nbsp;°C); ice melts at 273&nbsp;K. Subtract 273 to read a kelvin figure as Celsius. A watt is a joule per second. First-principles models, not spacecraft designs.</p>
 <noscript><p class="how">JavaScript is off. Static drawings carry the same argument.</p></noscript>
 
@@ -176,7 +170,7 @@ footer.ui .mw-site a{color:inherit}
 <figcaption>The Sun sees a disk of area πR². Counting the hemisphere 2πR² would treat every sunlit patch as if it faced the Sun square-on.</figcaption>
 </figure>
 
-<p>Most of the dayside is tilted. We take <i>θ</i> to be the incidence angle: the angle between the incoming rays and the surface normal <i>n̂</i>. Face-on means <i>θ</i> = 0. A plate then intercepts only cos<i>θ</i> of the facing-on power. At the rim, <i>θ</i> = 90°, and the intercept is zero.</p>
+<p>Most of the dayside is tilted. We take <i>θ</i> to be the incidence angle: the angle between the <em>outward</em> surface normal <i>n̂</i> and the direction toward the Sun. Face-on means those two directions coincide, so <i>θ</i> = 0. A plate then intercepts only cos<i>θ</i> of the face-on power. At the rim, <i>θ</i> = 90°, and the intercept is zero.</p>
 
 <div class="stage">
   <h2 class="ui">A tilted plate’s silhouette</h2>
@@ -195,7 +189,7 @@ footer.ui .mw-site a{color:inherit}
   <img class="fallback" src="visual/tilted-plate.svg" alt="A plate at 45 degrees with surface normal, incidence angle, and projected silhouette">
   <div class="controls" data-layer="explore">
     <p class="prompt">At 60°, is the intercepted power closer to half or to three-quarters of the face-on value?</p>
-    <label for="angle">Incidence angle θ (from the normal) <output id="av"></output></label>
+    <label for="angle">Incidence angle θ (outward normal to the Sun) <output id="av"></output></label>
     <input id="angle" type="range" min="0" max="90" value="45">
     <p class="readout" id="plateout"></p>
   </div>
@@ -356,7 +350,7 @@ footer.ui .mw-site a{color:inherit}
 <h1 class="sec" id="own-heat">What changes if the object generates its own heat?</h1>
 <p>The computer in the sphere is that extra power <i>P</i> on the left-hand side of (1). Sunlight still arrives on the silhouette; infrared still leaves the whole skin. Solving (1) for temperature,</p>
 <p class="eq" id="eq-compute"><i>T</i> = [<i>S</i>/(4<i>σ</i>) + <i>P</i>/(4<i>πR</i><sup>2</sup><i>σ</i>)]<sup>1/4</sup>.<span class="eqno">(4)</span></p>
-<p>The first term is the 278&nbsp;K of (2). The second is the computer. At a fixed 1&nbsp;GW, shrinking the sphere drives that second term up fast, because the same heat is leaving through less skin:</p>
+<p>Inside the brackets, the first term is <i>S</i>/(4<i>σ</i>) = (278&nbsp;K)<sup>4</sup> from (2). The second is the computer. At a fixed 1&nbsp;GW, shrinking the sphere drives that second term up fast, because the same heat is leaving through less skin:</p>
 <table>
 <thead><tr><th>Radius</th><th>Temperature at 1&nbsp;GW</th></tr></thead>
 <tbody>
@@ -387,7 +381,7 @@ footer.ui .mw-site a{color:inherit}
 </div>
 
 <p class="insight">If heat is concentrated in a small volume, radiating area does not keep up. At fixed volumetric dissipation <i>P</i> ∝ <i>R</i><sup>3</sup>, the extra term only improves as <i>T</i> ∝ <i>R</i><sup>1/4</sup>. That is geometry, not a claim that every plant has constant density.</p>
-<p>Earth already has the opposite geometry: an enormous preexisting radiating surface. An illustrative 20&nbsp;TW of <em>additional</em> heat, spread over 5.1×10<sup>14</sup>&nbsp;m<sup>2</sup>, is 0.039 W m<sup>−2</sup> against about 239 W m<sup>−2</sup> of absorbed sunlight — a linearized <i>δT</i> ≈ 0.010&nbsp;K at 255&nbsp;K. This is a scale estimate, not a climate projection. Most terrestrial primary energy is already part of the solar budget; cities can still be hot locally. An orbital facility must bring its own skin.</p>
+<p>Earth already has the opposite geometry: an enormous preexisting radiating surface. An illustrative 20&nbsp;TW of <em>additional</em> heat, spread over 5.1×10<sup>14</sup>&nbsp;m<sup>2</sup>, is 0.039 W m<sup>−2</sup> against about 239 W m<sup>−2</sup> of absorbed sunlight — a linearized <i>δT</i> ≈ 0.010&nbsp;K at 255&nbsp;K. This is a scale estimate, not a climate projection. Fossil and nuclear heat is extra to today’s absorbed sunlight, but even tens of terawatts remain a tiny fraction of the ~10<sup>5</sup>&nbsp;TW Earth absorbs from the Sun. Cities can still be hot locally. An orbital facility must bring its own skin.</p>
 
 <aside class="layer layer-deeper" data-layer="deeper">
 <details>
@@ -402,7 +396,7 @@ footer.ui .mw-site a{color:inherit}
 <p>The compact sphere is too hot because it has too little skin. Give the heat somewhere else to leave.</p>
 <p>At a specified maximum temperature, you cannot reject heat <i>P</i> with less emitting area than</p>
 <p class="eq" id="eq-bound"><i>A</i> ≥ <i>P</i> / (<i>σT</i><sup>4</sup>).<span class="eqno">(5)</span></p>
-<p class="insight">Equation (5) is a lower bound on emitting area: a perfectly black surface, radiating from one side, looking at empty space. Real panels, a 2.7&nbsp;K background (negligible here), Earth shine, and sunlight only make the required area larger.</p>
+<p class="insight">Equation (5) is a lower bound on emitting area for conventional far-field thermal radiation: a perfectly black surface, radiating from one side, looking at empty space. Near-field radiative transfer is outside this model. Real panels, a 2.7&nbsp;K background (negligible here), Earth shine, and sunlight only make the required area larger.</p>
 <p>Stefan–Boltzmann says a black surface at temperature <i>T</i> radiates <i>σT</i><sup>4</sup> per square metre. At 323&nbsp;K (50&nbsp;°C) that is 617 W m<sup>−2</sup>, so 1&nbsp;MW needs at least 1&nbsp;MW / 617 W m<sup>−2</sup> ≈ 1,620&nbsp;m² of that ideal emitting surface — the first column of the table. A real sheet can radiate from both faces and is not perfectly black. “Panel area” counts the sheet once, with two faces at emissivity 0.9, which is why that column is smaller. Photovoltaic area assumes 30% efficient cells in continuous face-on sunlight, with no environmental heat on the radiator.</p>
 <table>
 <thead><tr><th>Load</th><th>Ideal emitting area (m²)</th><th>Panel area (m²)</th><th>PV area (m²)</th></tr></thead>
