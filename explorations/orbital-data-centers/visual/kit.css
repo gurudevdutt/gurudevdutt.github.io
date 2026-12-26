@@ -32,6 +32,15 @@ header h1{font-size:clamp(1.65rem,5.2vw,2.55rem); line-height:1.12; margin:.2em 
 .subtitle{font-size:1.05rem; line-height:1.3; margin:0 0 .35em; font-weight:600}
 header .byline{color:var(--muted); font-size:.82rem; margin:0}
 header .ack{color:var(--muted); font-size:.82rem; margin:.2em 0 0}
+header .header-figure{
+  margin:.85em 0 .25em;
+  background:#f8fafc;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px 2px;
+}
+header .header-figure img{width:100%; height:auto}
+header .header-figure figcaption{margin:.15em 0 .45em; padding:0 4px}
 .banner{background:#f7f1e6; border-left:3px solid var(--sun); padding:.4em .75em; font-size:.8rem; color:var(--muted); margin:.5em 0 .7em}
 .hero{margin:.6em 0 1em}
 .short-answer{margin:.2em 0 1.2em; padding-bottom:.15em}
