@@ -56,16 +56,15 @@
     else sum.remove();
     if (article.topics) topics.textContent = article.topics;
     else topics.remove();
+    var go = document.createElement("span");
+    go.className = "card-go";
+    go.textContent = featured ? "Read the exploration" : "Read";
+    a.querySelector(".card-copy").appendChild(go);
     return a;
   }
 
   var mount = document.querySelector("[data-article-index]");
   if (!mount) return;
-  var existing = mount.querySelector(".article-grid .article-card");
-  if (existing) {
-    mount.hidden = false;
-    return;
-  }
   var src = mount.getAttribute("data-src") || "explorations/catalog.json";
   fetch(src, { cache: "no-store" })
     .then(function (res) { return res.ok ? res.json() : { articles: [] }; })
@@ -74,20 +73,27 @@
       var published = articles.filter(function (item) {
         return item && item.published === true && item.title && item.url;
       });
-      if (!published.length) return;
-      published.sort(function (a, b) {
-        return (b.featured === true) - (a.featured === true);
-      });
       var grid = mount.querySelector(".article-grid");
       if (!grid) {
         grid = document.createElement("div");
         grid.className = "article-grid";
         mount.appendChild(grid);
       }
-      published.forEach(function (item, i) {
-        grid.appendChild(card(item, item.featured === true && i === 0));
+      var present = {};
+      Array.prototype.forEach.call(grid.querySelectorAll(".article-card"), function (el) {
+        present[el.getAttribute("href")] = true;
       });
-      mount.hidden = false;
+      published.sort(function (a, b) {
+        return (b.featured === true) - (a.featured === true);
+      });
+      var hasFeatured = !!grid.querySelector(".featured-card");
+      published.forEach(function (item, i) {
+        if (present[item.url]) return;
+        var featured = item.featured === true && i === 0 && !hasFeatured;
+        if (featured) hasFeatured = true;
+        grid.appendChild(card(item, featured));
+      });
+      if (grid.querySelector(".article-card")) mount.hidden = false;
     })
     .catch(function () { /* Keep the homepage usable if the catalog is absent. */ });
 })();

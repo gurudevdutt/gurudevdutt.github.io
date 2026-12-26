@@ -62,7 +62,7 @@ Do not display empty cards, “coming soon” placeholders, or the names of unpu
 
 ## Homepage and article presentation
 
-- `index.html` — public homepage: Matter & Wonder wordmark, tagline, Feynman epigraph, introduction, author, verified links.
+- `index.html` — public homepage: compact identity, Explorations in the main nav, featured published work first, then epigraph/philosophy, author, verified links.
 - `about/index.html` — slightly longer about page, including the site-wide note on AI-assisted development.
 - `assets/css/site.css`, `assets/css/article.css` — shared design (navy, amber, paper).
 - `assets/js/site.js` — theme toggle and catalog rendering; featured published items span the grid and may include a preview image from the article.
