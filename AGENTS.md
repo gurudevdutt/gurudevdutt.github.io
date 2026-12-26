@@ -5,39 +5,89 @@ Canonical persistent instructions for this repository. Compatible with Cursor an
 **Repository type:** public website (publication destination)  
 **Role file:** `REPO_ROLE` contains `publication-destination`
 
-This is the public GitHub Pages site for Gurudev Dutt (`https://gurudevdutt.github.io/`). Treat it as a publication destination, not a development workspace. Unpublished research belongs in a separate private repository.
+This is the public GitHub Pages site for **Physics Explorations** (`https://gurudevdutt.github.io/`). Treat it as a publication destination, not a development workspace. Individual articles are developed and reviewed in separate private repositories.
 
-## Standing policies
+## Purpose
+
+Physics Explorations communicates both physics and the methodology of physical reasoning:
+
+- Begin with interesting questions.
+- Construct the simplest useful physical model.
+- Obtain estimates, physical bounds, and scaling laws.
+- Make predictions and explore their consequences.
+- Challenge assumptions.
+- Gradually introduce complexity.
+- Understand the limits of our conclusions.
+
+Start simple. Extract insight. Challenge assumptions. Refine the model.
+
+The public site should invite exploration. It should not reproduce internal editorial guidelines, agent logs, or private review notes.
+
+## Public publication vs private development
+
+| | Private article repository | This repository |
+| --- | --- | --- |
+| Role | Write, simulate, test, review | Host approved public copies |
+| Audience | Author and invited reviewers | The public |
+| Typical contents | Manuscript, article HTML, tests, internal docs | Homepage, shared design, published articles, catalog |
+
+Do not develop new scientific articles here. Do not import unfinished content. Do not reach into a private repository unless the author gives an **exact path** and asks for an approved import.
+
+The first article, “Can We Cool a Data Center in Space?”, and other unpublished projects must not appear on this site until the author explicitly approves them. Do not display empty cards, “coming soon” placeholders, or the names of unpublished projects on public pages.
+
+## Homepage and article presentation
+
+- `index.html` — public homepage: title, subtitle, short philosophy, author, verified links.
+- `about/index.html` — slightly longer about page.
+- `assets/css/site.css`, `assets/css/article.css` — shared design.
+- `assets/js/site.js` — theme toggle and catalog rendering.
+- `assets/js/article.js` — optional Read / Explore / Go deeper toggle.
+- `explorations/catalog.json` — metadata for **published** articles only.
+- `explorations/<slug>/` — approved article copies (when they exist).
+- `docs/article-shell.html` — reusable layout, not a published article.
+- `docs/publication.md` — import procedure.
+
+Keep the stack static: HTML, CSS, a small amount of JavaScript, SVG. No build step and no JavaScript framework unless the author asks.
+
+The homepage article grid stays **hidden** while `catalog.json` has no published entries. Do not add a public empty collection page.
+
+Article pages may include title, subtitle, author, date, lede, figures, interactive SVG/JS, optional reading modes, references, PDF, and video. Not every article needs every feature. Simulations and scientific logic stay inside the article directory. Shared files provide chrome only.
+
+Comfortable reading width, responsive layout, accessible contrast, and self-contained mathematics (MathML or local assets; avoid adding a CDN typesetter unless asked).
+
+## Scientific accuracy and attribution
 
 - Scientific accuracy takes precedence over speed.
 - Verify references against original sources before they appear here.
-- Numerical results on this site must be reproducible from stated assumptions and constants.
+- Numerical results must be reproducible from stated assumptions and constants.
 - Distinguish established physics from speculation, proposals, and engineering estimates.
 - Test interactive simulations against analytical results before release.
-- Keep unfinished research and educational materials out of this repository.
-- Never publish without explicit author approval.
-- Never push, deploy, or rewrite Git history automatically or without explicit authorization.
+- Use only verified public profile and contact links. Do not invent affiliations, phone numbers, or lab URLs.
+- Attribute the author as Gurudev Dutt. Note that views are personal and do not represent the University of Pittsburgh.
 
-## What may appear here
+## Publication approval workflow
 
-Only artifacts the author has explicitly approved for public release. Typical content is static HTML, CSS, JavaScript, SVG, images, and reviewed PDFs under versioned paths such as `physics/<slug>/`.
+Incoming article files should arrive through the private repository’s allowlisted publication script (`scripts/publish.py` or equivalent), which dry-runs by default. See `docs/publication.md`.
 
-## What must not appear here
+Before any release:
 
-- Unpublished drafts or working notes
-- Conversation transcripts
-- Internal review documents, publication checklists, or test output
-- Preliminary scientific findings that have not been approved for release
-- Exploratory calculations, provenance archives, or development scripts
-- Listings, links, or previews of unfinished projects
+1. The author names the article and explicitly approves publication.
+2. Copy only the allowlisted artifacts into `explorations/<slug>/`.
+3. Check relative paths, assets, links, private-content leakage, desktop and mobile layout, and JavaScript.
+4. Update `explorations/catalog.json` for that article only.
+5. Preserve already published articles.
 
-Do not create article drafts, run research calculations, or store conversation records in this repository. If that work is needed, use a private development repository and the publication script there.
+Commit, push, deploy, or rewrite Git history only when the author explicitly asks. Never do those as a side effect of local design work.
 
-## Publication
+## Filesystem privacy
 
-Incoming files must arrive through the private repository’s `scripts/publish.py`, which dry-runs by default and copies only an explicit allowlist after human authorization.
+Work only inside this repository.
 
-Before any release, verify the exact file list. After files land here, commit and push only when the author explicitly asks.
+Do not recursively search the author’s home directory, cloud-storage folders, media libraries, browser profiles, email, credentials, or unrelated documents.
+
+If an external file is needed, ask for its exact path. Do not request Full Disk Access. Do not attempt to bypass operating-system privacy controls.
+
+Do not copy private conversation records, research drafts, agent logs, or internal development notes into this repository. Files committed here may be visible even if they are not linked from the website.
 
 This repository must remain physically separate from private development trees. `.gitignore` and this file are not sufficient disclosure controls.
 

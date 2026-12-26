@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" role="img" aria-labelledby="modelsTitle modelsDesc">
+  <title id="modelsTitle">From a simple model to a refined one</title>
+  <desc id="modelsDesc">Three panels: a single orbit, two interacting orbits, and a small lattice. Each step adds structure without abandoning the first picture.</desc>
+  <style>
+    .label { font: 600 15px "Avenir Next", "Segoe UI", system-ui, sans-serif; fill: #1d5c6e; }
+    .sub { font: 13px "Avenir Next", "Segoe UI", system-ui, sans-serif; fill: #5a6874; }
+    .ink { stroke: #1a242e; fill: none; stroke-width: 1.6; }
+    .fill { fill: #1d5c6e; }
+    .soft { fill: #d7e8ed; }
+  </style>
+  <rect class="soft" x="8" y="18" width="248" height="184" rx="16"/>
+  <text class="label" x="28" y="48">1. Simple model</text>
+  <circle class="ink" cx="132" cy="122" r="52"/>
+  <circle class="fill" cx="132" cy="74" r="5"/>
+  <text class="sub" x="28" y="186">One force, one orbit</text>
+
+  <rect class="soft" x="296" y="18" width="248" height="184" rx="16"/>
+  <text class="label" x="316" y="48">2. Add interaction</text>
+  <circle class="ink" cx="380" cy="122" r="38"/>
+  <circle class="ink" cx="460" cy="122" r="38"/>
+  <circle class="fill" cx="380" cy="122" r="5"/>
+  <circle class="fill" cx="460" cy="122" r="5"/>
+  <text class="sub" x="316" y="186">Coupling changes the motion</text>
+
+  <rect class="soft" x="584" y="18" width="248" height="184" rx="16"/>
+  <text class="label" x="604" y="48">3. Refine</text>
+  <g transform="translate(638 86)" class="ink">
+    <circle cx="12" cy="12" r="11"/><circle cx="40" cy="12" r="11"/><circle cx="68" cy="12" r="11"/>
+    <circle cx="26" cy="36" r="11"/><circle cx="54" cy="36" r="11"/><circle cx="82" cy="36" r="11"/>
+    <circle cx="12" cy="60" r="11"/><circle cx="40" cy="60" r="11"/><circle cx="68" cy="60" r="11"/>
+  </g>
+  <text class="sub" x="604" y="186">Many pieces, same reasoning</text>
+</svg>
