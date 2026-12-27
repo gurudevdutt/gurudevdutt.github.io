@@ -10,16 +10,12 @@
 <meta property="og:title" content="Can We Cool a Data Center in Space?">
 <meta property="og:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
 <meta property="og:url" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/">
-<meta property="og:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/og-preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sunlight heats a dark sphere that radiates heat; an arrow leads to a conceptual orbital data center with solar panels and a radiator.">
+<meta property="og:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
+<meta property="og:image:alt" content="From a sunlit sphere to a conceptual orbital computing module">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Can We Cool a Data Center in Space?">
 <meta name="twitter:description" content="Thermal radiation into vacuum does not forbid orbital computing, but it sets a scale of about 1 km² of radiator — and about 2.5 km² of solar panels — per gigawatt.">
-<meta name="twitter:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/og-preview.png">
-<meta name="twitter:image:alt" content="Sunlight heats a dark sphere that radiates heat; an arrow leads to a conceptual orbital data center with solar panels and a radiator.">
+<meta name="twitter:image" content="https://gurudevdutt.github.io/explorations/orbital-data-centers/preview.svg">
 <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
 <style>
 /* Site chrome only. Scientific figures and kit.js stay as imported. */
@@ -466,7 +462,7 @@ footer.ui .mw-site a{color:inherit}
 </figure>
 
 <h1 class="sec" id="sunlight">Can radiators operate while exposed to sunlight?</h1>
-<p>Solar light peaks near 0.50&nbsp;µm (5778&nbsp;K); thermal emission at 323&nbsp;K peaks near 9&nbsp;µm. Those spectra barely overlap, so a surface can reflect sunlight and still emit infrared — Kirchhoff’s law at each wavelength, not a single gray emissivity. Silvered FEP and related coatings exist; <i>α</i><sub>s</sub> = 0.1 and <i>ε</i> = 0.9 is an illustration, not a coupon measurement.</p>
+<p>Solar light peaks near 0.50&nbsp;µm (5778&nbsp;K); thermal emission at 323&nbsp;K peaks near 9&nbsp;µm. Those spectra barely overlap, so a surface can reflect sunlight and still emit infrared — Kirchhoff’s law at each wavelength, not a single gray emissivity. Silvered FEP and related coatings exist; <i>α</i><sub>s</sub> = 0.1 and <i>ε</i> = 0.9 are illustrative numbers, not measured values.</p>
 <p class="insight">Sunlight is a penalty, not a prohibition. At 323&nbsp;K and infrared emissivity 0.9, a two-sided panel with one face in sunlight still rejects about 975 W per square metre of panel — some 12% worse than both faces looking at empty space.</p>
 
 <div class="stage">
@@ -488,7 +484,7 @@ footer.ui .mw-site a{color:inherit}
 <p>The two areas are comparable, so they might be the same object. Three coupling ideas are sketched below. Take a thermally coupled panel facing the Sun and put the computing heat back on that panel. Absorbed sunlight is <i>αS</i>, with <i>α</i> the fraction of sunlight the surface absorbs. Of that, <i>ηS</i> is electrical and returns as compute heat; (<i>α</i> − <i>η</i>)<i>S</i> never left as electricity. Inside this system boundary, all of <i>αS</i> thermalizes, so</p>
 <figure id="fig-geometries">
 <img src="visual/pv-radiator-geometries.svg" alt="Coplanar strips, a back-to-back sandwich, and interleaved fins">
-<figcaption>Conceptual artwork of three coupling ideas. Not coupons, and not flown blankets.</figcaption>
+<figcaption>Conceptual artwork of three coupling ideas, not hardware.</figcaption>
 </figure>
 <p class="eq" id="eq-combined"><i>T</i> = [<i>α S</i> / ((<i>ε</i><sub>f</sub> + <i>ε</i><sub>b</sub>)<i>σ</i>)]<sup>1/4</sup>.<span class="eqno">(7)</span></p>
 <p class="insight">Cell efficiency cancels from (7) — energy conservation, not a paradox. For <i>α</i> = <i>ε</i><sub>f</sub> = <i>ε</i><sub>b</sub> = 0.9 the panel sits at about 331&nbsp;K. That is a panel temperature, not a chip temperature. If only the back radiates, <i>T</i> rises by 2<sup>1/4</sup> to about 394&nbsp;K. Combined panels remain an exploratory concept.</p>
@@ -702,7 +698,7 @@ footer.ui .mw-site a{color:inherit}
 <dt id="glossary-radiator">Spacecraft radiator</dt>
 <dd>A panel designed to dump waste heat by infrared emission. On Earth, cooling often uses air or water; in vacuum, radiation is how the facility as a whole rejects heat. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Spacecraft_thermal_control">Wikipedia: Spacecraft thermal control</a> · <a href="https://en.wikipedia.org/wiki/Radiative_cooling">Radiative cooling</a></span></dd>
 <dt id="glossary-osr">Optical solar reflector (OSR) and silvered FEP</dt>
-<dd>Spectrally selective thermal-control surfaces: low absorptivity in sunlight, high emissivity in the thermal infrared. Silvered fluorinated ethylene propylene (FEP) is a common NASA example. The notes’ <i>α</i><sub>s</sub>&nbsp;=&nbsp;0.1, <i>ε</i>&nbsp;=&nbsp;0.9 is an illustration of this class, not a measured coupon. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Optical_solar_reflector">Wikipedia: Optical solar reflector</a> · <a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">NASA thermal control overview</a></span></dd>
+<dd>Spectrally selective thermal-control surfaces: low absorptivity in sunlight, high emissivity in the thermal infrared. Silvered fluorinated ethylene propylene (FEP) is a common NASA example. Here <i>α</i><sub>s</sub>&nbsp;=&nbsp;0.1, <i>ε</i>&nbsp;=&nbsp;0.9 are illustrative numbers for this class, not a measured coating. <span class="g-ref"><a href="https://en.wikipedia.org/wiki/Optical_solar_reflector">Wikipedia: Optical solar reflector</a> · <a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">NASA thermal control overview</a></span></dd>
 <dt id="glossary-alpha-epsilon">Solar absorptivity versus infrared emissivity</dt>
 <dd>Because sunlight and waste-heat radiation occupy different wavelengths, a surface can reflect most sunlight while still emitting efficiently as a radiator. Kirchhoff’s law still holds at each wavelength.</dd>
 <dt id="glossary-leo">Low Earth orbit (LEO)</dt>
