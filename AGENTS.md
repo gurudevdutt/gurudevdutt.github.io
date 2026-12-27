@@ -112,10 +112,24 @@ Before any release:
 
 1. The author names the article, gives the exact path, and explicitly approves publication.
 2. Copy only the allowlisted artifacts into `explorations/<slug>/`. Do not rewrite scientific content or simulations.
-3. Check relative paths, assets, links, private-content leakage, desktop and mobile layout, JavaScript, reading modes, math, metadata, and console errors.
+3. Check relative paths, assets, links, private-content leakage, desktop and mobile layout, JavaScript, reading modes, math, metadata, and console errors. Run voiceprint on the imported pages (see **Voice and hidden-character check** below).
 4. Update `explorations/catalog.json` for that article only (`featured: true` for the first exploration).
 5. Preview the whole site locally. Preserve already published articles.
 6. Stop for author review. Commit and push only when asked.
+
+## Voice and hidden-character check
+
+Before any release, and after any change to page text, run the author's voiceprint tool on the pages that changed. It lives in the sibling checkout `../voiceprint`. Full instructions: `../voiceprint/docs/WEBSITE_AGENT.md`.
+
+```sh
+../voiceprint/.venv/bin/voiceprint check <page or folder> --doc-type web --require-profile --json
+```
+
+- Point it at the pages themselves: `index.html`, `about/`, or `explorations/<slug>/`. `AGENTS.md`, `README.md`, `CHANGELOG.md` and `CREDITS.md` are skipped.
+- **Exit 1: hidden characters** (zero-width or unusual spaces, homoglyphs). Fix every one before release.
+- **Exit 2:** voiceprint could not run properly, for example no profile. Stop and tell the author. Do not rerun without `--require-profile`.
+- **Style notes** compare the text with the author's own writing. They are advisory. Report them to the author. Do not rewrite an imported article to satisfy them: its text belongs to the private repository and changes there.
+- voiceprint runs locally, calls no model, and never changes files.
 
 ## Filesystem privacy
 
