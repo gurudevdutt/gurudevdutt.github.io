@@ -17,7 +17,7 @@ index.html                 Homepage
 about/                     About the site and the author
 explorations/catalog.json  Published-piece index (empty until a release)
 explorations/<slug>/       Approved interactive explorations (when they exist)
-assets/css|js|images       Shared design; golden-angle emblem (source + dark + favicon); social preview
+assets/css|js|images       Shared design; golden-angle emblem (source + dark + favicon); social preview; visit counts
 docs/article-shell.html    Reusable article layout (not a published article)
 docs/publication.md        How to import an approved piece
 scripts/import_article.py  Dry-run import from an author-supplied path

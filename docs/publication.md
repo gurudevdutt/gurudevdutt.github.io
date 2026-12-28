@@ -96,7 +96,7 @@ Hand copy is acceptable if it follows the same allowlist.
 Then:
 
 1. Preserve the article’s internal asset layout. Fix only relative paths that would break under `explorations/<slug>/`.
-2. Wrap or link shared Matter & Wonder chrome (wordmark, theme) **without** restyling the article’s scientific figures or overriding its scripts.
+2. Wrap or link shared Matter & Wonder chrome (wordmark, theme, visit counts) **without** restyling the article’s scientific figures or overriding its scripts. Published article pages load `../../assets/js/analytics.js`.
 3. Add one object to `explorations/catalog.json`. Set `"published": true` only for this piece. Featured first exploration: `"featured": true`.
 4. Preview locally: `python3 -m http.server` from the repository root (use a free port). Check homepage → article → Home.
 5. Do not commit or push until the author reviews that preview and asks.
@@ -106,6 +106,7 @@ Then:
 - Files land only under `explorations/<slug>/` plus the catalog entry.
 - Relative URLs for CSS, JS, images, and data resolve from `explorations/<slug>/index.html`.
 - Shared chrome, if used, points at `../../assets/` (or the correct depth).
+- The article page loads `../../assets/js/analytics.js`.
 - No `file://` links, no `/Users/` paths, no links into private repos.
 - No broken in-page links; sample outbound citations.
 - No leftover TODO, transcript, scientific-review, or agent-log language in public HTML.

@@ -40,3 +40,6 @@ venv/
 
 # Local preview artifacts (not part of the public site)
 docs/screenshots/
+
+# Local analytics snapshots and other private working files
+work/
